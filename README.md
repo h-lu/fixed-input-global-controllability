@@ -1,5 +1,7 @@
 # The Exact Complexity of Global Controllability for Polynomial Systems with Two Fixed Input Values
 
+[![Lean verification](https://github.com/h-lu/fixed-input-global-controllability/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/fixed-input-global-controllability/actions/workflows/lean.yml)
+
 [Read the paper (PDF)](paper/fixed-input-controllability.pdf) · [LaTeX source](paper/fixed-input-controllability.tex) · [First public version, v1.0.0](../../tree/v1.0.0)
 
 ## The question
@@ -19,6 +21,23 @@ In the constructed family, changing the allowed pair to `{−C, +C}` separates t
 | `0 < C < 1` | Even measurable inputs taking values anywhere in `[−C, C]` do not suffice. |
 
 In particular, every system in the family is globally controllable with the pair `{−2, +2}`. The difficulty is deciding whether the common critical amplitude `1` is itself sufficient.
+
+## Lean formalization
+
+[Theorem 1.1](paper/fixed-input-controllability.pdf#page=2) is formalized as
+[`FixedInput.theorem_1_1`](FixedInput.lean). Its [statement](FixedInput/Statement.lean)
+covers the exact complexity classifications, the fixed-dimensional quadratic
+family, and the three amplitude regimes above. The proof uses a separate
+construction of the same conclusions, with an explicit dependency lock.
+
+- [Paper-to-Lean correspondence](docs/MAPPING.md)
+- [Build and replay instructions](VERIFY.md)
+- [Recorded checks](verification/checked.json) and [axiom report](verification/axioms.txt)
+
+Locally, Lean built the library, and six replay commands accepted the
+proof export. The theorem depends only on the standard axioms
+`propext`, `Classical.choice`, and `Quot.sound`.
+The badge tracks a separate GitHub Actions run of the checked build and replay.
 
 ## Version and related work
 

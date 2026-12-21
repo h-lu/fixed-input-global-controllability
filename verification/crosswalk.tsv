@@ -1,0 +1,102 @@
+reference	pages	declaration	source	line	proof	role	description
+Theorem 1.1	p. 2	FixedInput.theorem_1_1	FixedInput.lean	15	root	assertion	Full theorem with no hypotheses
+Theorem 1.1	p. 2	FixedInput.exists_model	FixedInput.lean	9	dependency	construction	Single witness dimension and dynamics from the universal table
+Theorem 1.1	p. 2	FixedInput.from_model	FixedInput/Classification.lean	75	dependency	reduction	Assemble the general and family statements from a realized model
+(1.1)	p. 1	FixedInput.rational_syntax	FixedInput/Syntax.lean	46	additional	equivalence	The valid tables represent exactly rational polynomial fields in state and scalar input
+(1.2)	pp. 1–2	FixedInput.word_iff	FixedInput/Words.lean	24	dependency	equivalence	Convert positive durations to strict cuts and back, preserving the same time and endpoints
+(1.2)	pp. 1–2	FixedInput.empty_word	FixedInput/Words.lean	72	additional	boundary	Zero letters force equality of the two endpoints
+(1.2)	pp. 1–2	FixedInput.controls_paper	FixedInput/Words.lean	60	dependency	equivalence	Quantify over all pairs with freely chosen time
+(1.2)	pp. 1–2	FixedInput.controls_words	FixedInput/Semantics.lean	33	dependency	equivalence	Identify the AC condition with finite runs for continuous fields
+(1.2)	pp. 1–2	FixedInput.Paper.Represents.success	FixedInput/Consequences.lean	15	additional	equivalence	Interpret a valid description at the fixed amplitude 1
+§2, (2.1)	pp. 5–6	FixedInput.Upper.regular	FixedInput/Duration.lean	88	dependency	alternative	Obtain full duration rank from a regular forward prefix and fixed suffix
+§2, (2.1)	pp. 5–6	FixedInput.Upper.rationalTime	FixedInput/Slices.lean	54	dependency	construction	Track a cube with rational affine duration coefficients and fixed signs
+§2, (2.1)	pp. 5–6	FixedInput.Upper.check_pr	FixedInput/Upper.lean	69	dependency	effectiveness	Verify the certificates and the syntactic two-sign restriction by a primitive recursive test
+§2, (2.1)	pp. 5–6	FixedInput.Upper.criterion	FixedInput/Upper.lean	75	dependency	equivalence	Global steering at 1 is equivalent to certificates on all boxes
+§2, (2.1)	pp. 5–6	FixedInput.Upper.both	FixedInput/Upper.lean	111	additional	bound	Establish both arithmetical upper bounds on valid codes
+§3.1, (3.1)	pp. 6–7	FixedInput.prime_computable	FixedInput/Arithmetic.lean	43	dependency	effectiveness	Compute the prime at index e starting at 2
+§3.1, (3.1)	pp. 6–7	FixedInput.triple_re	FixedInput/Arithmetic.lean	68	dependency	effectiveness	Enumerate the gain, cost and prime triples using bounded simulations
+§3.1, (3.1)	pp. 6–7	FixedInput.presented	FixedInput/DPRM.lean	10	dependency	construction	Apply DPRM and obtain a finite quadratic presentation over integers
+§3.1, (3.1)	pp. 6–7	FixedInput.universal	FixedInput/DPRM.lean	27	dependency	construction	Fix one homogeneous table with the three specified projection positions
+§3.1, (3.1)	pp. 6–7	FixedInput.Table.selected_decode	FixedInput/Budget.lean	24	dependency	equivalence	Recover a halting prefix and the gain and cost from a selected solution
+(3.2)	p. 7	FixedInput.Table.finite	FixedInput/Budget.lean	50	dependency	bound	Uniform upper bound for all witnesses when the threshold condition fails
+(3.2)	p. 7	FixedInput.Table.high	FixedInput/Budget.lean	60	dependency	construction	Obtain arbitrarily high gain at a mean strictly inside the allowed interval
+(3.6)	p. 8	FixedInput.height_deriv	FixedInput/Core.lean	99	dependency	identity	Compute the derivative of the scalar height after cancellation of the rotations
+(3.6)	p. 8	FixedInput.leak_bound	FixedInput/Forcing.lean	66	dependency	estimate	Bound the leakage term by the prime square times the speed square divided by 16
+Lemma 3.1, (3.7)	pp. 8–9	FixedInput.ratio_estimate	FixedInput/Forcing.lean	96	dependency	estimate	Positive forcing implies nonzero speed and quantitative smallness of the test errors
+Lemma 3.1, (3.7)	pp. 8–9	FixedInput.small_error	FixedInput/Ceiling.lean	13	dependency	estimate	Make the rounding tolerance uniform even over unbounded Diophantine witnesses
+Lemma 3.1, (3.7)	pp. 8–9	FixedInput.select_prime	FixedInput/Selection.lean	23	dependency	selection	Recover the prescribed prime from the special plane and the integer relation
+Lemma 3.1, (3.7)	pp. 8–9	FixedInput.recover	FixedInput/Selection.lean	77	dependency	selection	Recover a selected exact integer solution from a sufficiently accurate real state
+Lemma 3.1, (3.7)	pp. 8–9	FixedInput.force_ceiling	FixedInput/Ceiling.lean	61	dependency	bound	Bound the exponentially weighted forcing by K times the squared speed for every bounded input
+Lemma 3.1, (3.7)	pp. 8–9	FixedInput.below	FixedInput/Barrier.lean	14	dependency	invariance	An AC scalar function cannot cross the barrier with nonpositive derivative above it
+Lemma 3.1, (3.7)	pp. 8–9	FixedInput.core_obstruction	FixedInput/Barrier.lean	64	dependency	invariance	Produce a closed proper sublevel set containing an open neighbourhood of zero
+Lemma 3.1, (3.7)	pp. 8–9	FixedInput.Obstruction.excludes	FixedInput/Semantics.lean	66	dependency	implication	A proper invariant set rules out global signed steering
+§4.1, (4.1)–(4.2)	pp. 9–10	FixedInput.Rotor.all_kicks	FixedInput/Rotor.lean	125	dependency	alternative	Realize arbitrary translations of the odd-frequency oscillator bank by finite pulses
+§4.1, (4.1)–(4.2)	pp. 9–10	FixedInput.Rotor.cycle_jet	FixedInput/Orbit.lean	94	dependency	alternative	Compute the integrated observations over one free period
+§4.1, (4.1)–(4.2)	pp. 9–10	FixedInput.Rotor.output_surj	FixedInput/Orbit.lean	67	dependency	alternative	Produce arbitrary output vectors by differences of squared moduli
+§4.2, Lemma 4.1	p. 10	FixedInput.cone_full	FixedInput/Cone.lean	13	dependency	alternative	Convert a dense convex cone of loop increments to the whole finite-dimensional space
+§4.2, Lemma 4.1	p. 10	FixedInput.jet_loops	FixedInput/Loops.lean	44	dependency	alternative	Restore the driver and prescribe an arbitrary change in velocity
+§4.2, Lemma 4.1	p. 10	FixedInput.frame_loops	FixedInput/Impulse.lean	19	dependency	alternative	Restore driver and velocity while prescribing displacement
+§4.2, Lemma 4.1	p. 10	FixedInput.PulseLaw.realize	FixedInput/Recipes.lean	108	dependency	alternative	Bound pulses about a strictly interior mean for a compact continuous family of increments
+§4.3, Lemma 4.2	p. 11	FixedInput.fronts	FixedInput/Front.lean	95	dependency	alternative	Connect a whole compact family of front endpoints with bounded intermediate controls
+§5, (5.1)–(5.3)	pp. 11–12	FixedInput.expand_translated	FixedInput/Coefficients.lean	123	dependency	alternative	Expand the translated forcing in ordered tuples with quadratic integer coefficient functions
+§5, (5.1)–(5.3)	pp. 11–12	FixedInput.term_deriv	FixedInput/Differentiate.lean	108	dependency	alternative	Differentiate every register monomial along the base equations
+§5, (5.1)–(5.3)	pp. 11–12	FixedInput.rack_identity	FixedInput/Rack.lean	92	dependency	alternative	Cancel the additional register contributions in the product rule
+§5, (5.1)–(5.3)	pp. 11–12	FixedInput.lift_deriv	FixedInput/Height.lean	87	dependency	alternative	Recover the conjugate differential equations on the full state space
+§5, (5.4)	pp. 12–13	FixedInput.lower_five	FixedInput/Shift.lean	97	dependency	alternative	Prove nilpotence of the shift on ordered tuples
+§5, (5.4)	pp. 12–13	FixedInput.release_prepare	FixedInput/Shift.lean	115	dependency	alternative	Give a right inverse for the register rate map
+§5, (5.4)	pp. 12–13	FixedInput.extra_rest	FixedInput/Rack.lean	104	dependency	alternative	Evaluate the register equation at rest
+§5, (5.4)	pp. 12–13	FixedInput.extra_free	FixedInput/Rack.lean	111	dependency	alternative	Obtain independent register rates at rest with a continuous right inverse
+§5, (1.3)	pp. 11–13	FixedInput.Size.dim_body	FixedInput/Dimension.lean	60	dependency	alternative	Compute the symbolic dimension of the oscillator and register realization
+§5, (1.3)	pp. 11–13	FixedInput.Size.dim_layout	FixedInput/Dimension.lean	67	dependency	alternative	Identify the count with the final coordinate dimension
+§5, (1.3)	pp. 11–13	FixedInput.drift_rows	FixedInput/Quadratic.lean	83	dependency	construction	Prove integer coefficients and degree at most two before the varying term is inserted
+§5, (1.3)	pp. 11–13	FixedInput.Wire.Order.input	FixedInput/Wire.lean	75	dependency	construction	Put the additive input on the last coordinate with an integer change of variables
+§5, (1.3)	pp. 11–13	FixedInput.Positions.drift_change	FixedInput/Positions.lean	127	dependency	identity	Restrict all parameter dependence to one product in one component
+§5, (1.3)	pp. 11–13	FixedInput.model_of_rows	FixedInput/Model.lean	82	dependency	construction	Prove the distinguished coefficient in the fixed integer polynomial is zero
+§5, (1.3)	pp. 11–13	FixedInput.Positions.realize	FixedInput/Realization.lean	39	dependency	construction	Choose one model before quantifying over machine indices
+§5, (1.3)	pp. 11–13	FixedInput.Model.integer	FixedInput/Model.lean	44	dependency	property	Preserve integer quadratic degree for every changed coefficient
+§5, (1.3)	pp. 11–13	FixedInput.Model.at_zero	FixedInput/Model.lean	54	additional	property	Show vanishing of every member drift at zero
+§5, complete solutions	pp. 12–13	FixedInput.GlobalODE.solve	FixedInput/GlobalODE.lean	104	dependency	analysis	Solve a time-dependent Lipschitz equation uniquely on the entire real line
+§5, complete solutions	pp. 12–13	FixedInput.Tower.complete	FixedInput/Complete.lean	76	dependency	analysis	Treat locally essentially bounded measurable forcing by its AC primitive
+§5, complete solutions	pp. 12–13	FixedInput.drift_tower	FixedInput/Body.lean	91	dependency	construction	Verify the affine block conditions on the actual quadratic drift
+§5, complete solutions	pp. 12–13	FixedInput.physical_complete	FixedInput/Body.lean	100	additional	property	Apply the global result to the physical variables and arbitrary initial time
+§6.1, Lemma 6.1	pp. 13–14	FixedInput.operate	FixedInput/Rest.lean	63	dependency	alternative	Prepare a small displacement, run a prescribed hold and restore the driver
+§6.1, Lemma 6.1	pp. 13–14	FixedInput.move_rest	FixedInput/Vertical.lean	76	dependency	alternative	Transfer the core and restore arbitrary register endpoints at a common resting mean
+§6.2, (6.1)–(6.4)	pp. 14–15	FixedInput.slow_travel	FixedInput/Transport.lean	82	dependency	construction	Realize transport by a hold of length equal to the reciprocal speed scale
+§6.2, (6.1)–(6.4)	pp. 14–15	FixedInput.slow_hold	FixedInput/Hold.lean	67	dependency	construction	Realize the height and plane adjustment by a hold of inverse squared scale
+§6.2, (6.1)–(6.4)	pp. 14–15	FixedInput.gain	FixedInput/Gain.lean	62	dependency	construction	Use the arithmetic witness to charge the height above any prescribed demand
+§6.2, (6.1)–(6.4)	pp. 14–15	FixedInput.reset_exact	FixedInput/Hold.lean	82	dependency	identity	Compute an exact reset to the prescribed planes and height under the stated margin
+§6.2, (6.1)–(6.4)	pp. 14–15	FixedInput.move_core	FixedInput/CoreMove.lean	51	dependency	construction	Compose the compact family of base motions, charge and reset
+§6.3	pp. 15–16	FixedInput.world_uniform	FixedInput/Steering.lean	44	dependency	alternative	Bound all endpoint corrections before choosing one common resting mean
+§6.3	pp. 15–16	FixedInput.physical_uniform	FixedInput/Conjugate.lean	111	dependency	construction	Return to physical coordinates using the global conjugacy
+§6.3	pp. 15–16	FixedInput.Regular.cell_deriv	FixedInput/Split.lean	95	dependency	alternative	Match the velocity of a signed split cell to the intermediate input at time zero
+§6.3	pp. 15–16	FixedInput.Regular.iter_error	FixedInput/Switch.lean	28	dependency	alternative	Telescope the one-step errors uniformly along the remaining ideal flow
+§6.3	pp. 15–16	FixedInput.Regular.switch	FixedInput/Switch.lean	64	dependency	approximation	Approximate one hold uniformly by a finite signed word with continuous endpoint
+§6.3	pp. 15–16	FixedInput.Regular.switch_plan	FixedInput/Exact.lean	59	dependency	approximation	Pass from a whole bounded plan to signed words
+§6.3	pp. 15–16	FixedInput.Uniformly.exact	FixedInput/Exact.lean	82	dependency	exactness	Apply Brouwer on a compact ball and obtain an exact finite signed trajectory
+(1.4), invariant set	pp. 2, 8–9, 16	FixedInput.readV_rate	FixedInput/Conjugate.lean	119	dependency	identity	Differentiate the physical height readout in every admissible direction
+(1.4), invariant set	pp. 2, 8–9, 16	FixedInput.physical_obstruction	FixedInput/Conjugate.lean	129	dependency	invariance	Pull the scalar obstruction back to the actual quadratic dynamics
+(1.4), invariant set	pp. 2, 8–9, 16	FixedInput.dynamics	FixedInput/Spectrum.lean	51	dependency	assertion	Prove completeness, the full spectrum and the measurable-input obstruction in the final coordinates
+(1.4), invariant set	pp. 2, 8–9, 16	FixedInput.model_of_table	FixedInput/Spectrum.lean	84	dependency	construction	Fix the model and its dimension from one table
+(1.4), invariant set	pp. 2, 8–9, 16	FixedInput.Dynamics.threshold	FixedInput/Spectrum.lean	24	dependency	equivalence	At amplitude 1 steering is equivalent to totality
+(1.4), invariant set	pp. 2, 8–9, 16	FixedInput.Dynamics.two	FixedInput/Spectrum.lean	28	additional	consequence	At amplitude 2 both signs suffice for every index
+(1.3), effective family	pp. 2, 12, 16	FixedInput.Encoding.computable	FixedInput/Encoding.lean	38	dependency	effectiveness	Compute the rational table from a machine index
+(1.3), effective family	pp. 2, 12, 16	FixedInput.Encoding.read_code	FixedInput/Encoding.lean	100	dependency	identity	Read the inserted prime square from the distinguished row
+(1.3), effective family	pp. 2, 12, 16	FixedInput.Encoding.inverse	FixedInput/Encoding.lean	110	dependency	effectiveness	Recover every machine index with a left inverse
+(1.3), effective family	pp. 2, 12, 16	FixedInput.Encoding.decidable_family	FixedInput/Encoding.lean	116	dependency	effectiveness	Decide the exact code image by re-encoding and equality
+(1.3), effective family	pp. 2, 12, 16	FixedInput.Encoding.represents	FixedInput/Syntax.lean	68	dependency	correctness	Check validity and equality with the specified field
+Conclusion of Theorem 1.1	p. 16	FixedInput.Encoding.reduction	FixedInput/Classification.lean	33	dependency	equivalence	Send totality to steering at 1 by a total code map
+Conclusion of Theorem 1.1	p. 16	FixedInput.classify_domain	FixedInput/Classification.lean	18	dependency	reduction	Apply many-one hardness and upper bounds to a decidable domain of valid codes
+Conclusion of Theorem 1.1	p. 16	FixedInput.Encoding.general	FixedInput/Classification.lean	37	dependency	classification	Obtain both completeness results among all valid codes
+Conclusion of Theorem 1.1	p. 16	FixedInput.Encoding.restricted	FixedInput/Classification.lean	41	dependency	classification	Obtain both completeness results on the same decidable image
+Conclusion of Theorem 1.1	p. 16	FixedInput.Encoding.family	FixedInput/Classification.lean	53	dependency	assertion	Package all clauses for one common choice of indices, polynomials and codes
+Consequences of (1.4)	p. 2	FixedInput.Paper.Trapped.forward	FixedInput/Consequences.lean	20	additional	invariance	Keep every intermediate point in the invariant set under the interval bound
+Consequences of (1.4)	p. 2	FixedInput.Paper.Trapped.excludes	FixedInput/Consequences.lean	33	additional	implication	Derive failure of the signed steering predicate directly from the statement
+Consequences of (1.4)	p. 2	FixedInput.Paper.Family.at_one	FixedInput/Consequences.lean	51	additional	equivalence	Exact threshold for the vector field
+Consequences of (1.4)	p. 2	FixedInput.Paper.Family.code_iff	FixedInput/Consequences.lean	55	additional	equivalence	Exact threshold for its code
+Consequences of (1.4)	p. 2	FixedInput.Paper.Family.at_two	FixedInput/Consequences.lean	58	additional	consequence	Universal successful amplitude 2
+Consequences of (1.4)	p. 2	FixedInput.Paper.Family.infimum	FixedInput/Consequences.lean	66	additional	consequence	Infimum 1 in both cases
+Consequences of (1.4)	p. 2	FixedInput.Paper.Family.below	FixedInput/Consequences.lean	72	additional	consequence	Invariant set for every nonnegative amplitude below 1
+Consequences of (1.4)	p. 2	FixedInput.Paper.Family.at_one_failure	FixedInput/Consequences.lean	79	additional	consequence	Invariant set at 1 for every non-total index
+Tests of (1.4)	p. 2	FixedInput.Paper.index_zero	FixedInput/Consequences.lean	87	additional	test	Program 0 is total and selects prime 2
+Tests of (1.4)	p. 2	FixedInput.Paper.index_eleven	FixedInput/Consequences.lean	94	additional	test	Program 11 is non-total and selects prime 37
+Tests of (1.4)	p. 2	FixedInput.threshold_checks	FixedInput.lean	21	additional	test	Exhibit both threshold outcomes in one family, with trapping at 1 and recovery at 2 for code 11

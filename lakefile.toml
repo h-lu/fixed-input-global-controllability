@@ -1,0 +1,13 @@
+name = "fixedInput"
+version = "1.0.0"
+defaultTargets = ["FixedInput"]
+
+[[require]]
+name = "gc13"
+git = "https://github.com/h-lu/polynomial-global-controllability.git"
+rev = "fe764f7e92ebd0208a569c64db94366dd6eed103"
+subDir = "formalization"
+
+[[lean_lib]]
+name = "FixedInput"
+leanOptions = { autoImplicit = false, warningAsError = true }

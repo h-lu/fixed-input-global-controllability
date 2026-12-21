@@ -1,0 +1,76 @@
+{
+  "accepted": {
+    "exit": 0,
+    "sha256": "a89866df50458e0d5efdfc0cf4fc22527f587be4b3906c25dcf2dc251d957cce",
+    "verdict": "con-ron: accepted 64520 declarations (--verified)"
+  },
+  "additional_local_theorems": [
+    "FixedInput.Coefficient.neg",
+    "FixedInput.Coefficient.sub",
+    "FixedInput.Dynamics.two",
+    "FixedInput.Model.at_zero",
+    "FixedInput.Paper.Family.at_one",
+    "FixedInput.Paper.Family.at_one_failure",
+    "FixedInput.Paper.Family.at_two",
+    "FixedInput.Paper.Family.below",
+    "FixedInput.Paper.Family.code_iff",
+    "FixedInput.Paper.Family.infimum",
+    "FixedInput.Paper.Represents.success",
+    "FixedInput.Paper.Trapped.excludes",
+    "FixedInput.Paper.Trapped.forward",
+    "FixedInput.Paper.index_eleven",
+    "FixedInput.Paper.index_zero",
+    "FixedInput.Plan.act_nil",
+    "FixedInput.Positions.read_h",
+    "FixedInput.Positions.read_u",
+    "FixedInput.Size.dim_acc",
+    "FixedInput.Transfer.refl",
+    "FixedInput.Upper.both",
+    "FixedInput.Wire.remove_inv",
+    "FixedInput.empty_word",
+    "FixedInput.good_one",
+    "FixedInput.physical_complete",
+    "FixedInput.rational_syntax",
+    "FixedInput.threshold_checks"
+  ],
+  "crosswalk": {
+    "counts": {
+      "additional": 18,
+      "dependency": 82,
+      "root": 1
+    },
+    "rows": 101,
+    "sha256": "f7fab6b86d6f9feaa9280683be8aecbe3b3b61fcc2251253643e80a904cbdba9"
+  },
+  "library_dependencies_tested": [
+    "GC.Arithmetic.not_total_complete",
+    "GC.Arithmetic.total_complete",
+    "GC.Cert.certificate_with",
+    "GC.Cert.family_hit",
+    "GC.Cert.program_iff",
+    "GC.Euler.whole_arc",
+    "GC.Frozen.steers_iff",
+    "GC.JointAnalytic.invertible",
+    "GC.Quad.Q.matrix",
+    "GC.Rotations.half",
+    "GC.Rotations.total",
+    "GC.Target.classify",
+    "GC.Target.embed_field",
+    "GC.Target.hard",
+    "GC.Test.chord_bound",
+    "GC.Test.round_form",
+    "GC.reach_iff_trajectory",
+    "GC.regular_point",
+    "Hilbert10.REPred.dioph",
+    "brouwer_fixed_point",
+    "dimH_image_le_sardMoreiraBound_of_finrank_le"
+  ],
+  "local_theorems_including_root": 475,
+  "only_root": "FixedInput.theorem_1_1",
+  "rejected": {
+    "exit": 1,
+    "sha256": "9d081701596e122f68583fdb28cfb30ada516dabe5b6fbe312ab6da6700e1af2",
+    "verdict": "con-ron: rejected: type mismatch in declaration [at thm FixedInput.theorem_1_1, fold position 64549] (--verified)"
+  },
+  "substituted_proof": "FixedInput.exists_model"
+}
