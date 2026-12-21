@@ -1,0 +1,30 @@
+# The Exact Complexity of Global Controllability for Polynomial Systems with Two Fixed Input Values
+
+[Read the paper (PDF)](paper/fixed-input-controllability.pdf) · [LaTeX source](paper/fixed-input-controllability.tex) · [First public version, v1.0.0](../../tree/v1.0.0)
+
+## The question
+
+Given a polynomial control system with rational coefficients and a scalar input that can take only the values `−1` and `+1`, can we decide whether every initial state can be steered exactly to every target? For each ordered pair of states, the controller may choose a finite sequence of input values, positive real durations, and an arrival time. The two input values are fixed before the system is given.
+
+## Main result
+
+**Theorem 1.1** proves that global controllability under this restriction is **Π⁰₂-complete**, and its failure is **Σ⁰₂-complete**, under computable many-one reductions. The same classifications hold in a single decidable family in fixed dimension with integer quadratic drift, one additive input in a fixed direction, and only one varying coefficient.
+
+In the constructed family, changing the allowed pair to `{−C, +C}` separates three cases:
+
+| Amplitude | Global controllability |
+| --- | --- |
+| `C > 1` | The two input values suffice for every system in the family. |
+| `C = 1` | They suffice exactly when the program encoded by the system halts on every input. |
+| `0 < C < 1` | Even measurable inputs taking values anywhere in `[−C, C]` do not suffice. |
+
+In particular, every system in the family is globally controllable with the pair `{−2, +2}`. The difficulty is deciding whether the common critical amplitude `1` is itself sufficient.
+
+## Version and related work
+
+- **`v1.0.0`** is the first public release of this repository: the 16-page PDF with the revised abstract and its matching source.
+- This is a separate paper from the related [The Exact Complexity of Global Controllability for Polynomial Systems, v1.1.2](https://doi.org/10.5281/zenodo.25468168).
+
+To rebuild the PDF, run `pdflatex fixed-input-controllability.tex` from `paper/` three times.
+
+The manuscript is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
