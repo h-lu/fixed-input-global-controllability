@@ -46,4 +46,6 @@ The badge tracks a separate GitHub Actions run of the checked build and replay.
 
 To rebuild the PDF, run `pdflatex fixed-input-controllability.tex` from `paper/` three times.
 
-The manuscript is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The manuscript and the original Lean development in this repository are
+licensed under [CC BY 4.0](LICENSE). Dependencies and reused third-party
+components retain their [own licences](docs/SOURCES.md).

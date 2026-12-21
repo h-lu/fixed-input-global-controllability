@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "The Exact Complexity of Global Controllability for Polynomial Systems with Two Fixed Input Values"
+  description: >-
+    This Lean development formalizes Theorem 1.1 of the fixed-two-input paper.
+    For rational polynomial control systems with scalar inputs restricted to
+    the fixed signs minus one and plus one and finite piecewise-constant
+    controls, exact global controllability is Pi-0-2 complete and failure is
+    Sigma-0-2 complete. Both classifications also hold in a decidable family
+    of fixed dimension with integer quadratic drift and one additive control
+    in a fixed direction. In the constructed family the critical amplitude is
+    one: all members admit global steering above it, the totality of an
+    encoded program determines global steering at it, and a trapping
+    condition rules it out below it even for measurable controls.
+    The formalization uses an alternative witness construction and a pinned
+    dependency on prior formalized tools, not on the prior classification theorem.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "CC-BY-4.0"
+classification:
+  arxiv: ["math.OC", "math.LO"]
+  msc2020: ["93B05", "93C10", "03D35"]
+sources:
+  - title: "The Exact Complexity of Global Controllability for Polynomial Systems with Two Fixed Input Values"
+    type: paper
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.25502779"
+    location: "https://doi.org/10.5281/zenodo.25502779"
+    relationship: formalizes
+    note: "Theorem 1.1, all conclusions; see the paper-to-Lean crosswalk for the alternative construction."
+  - title: "The Exact Complexity of Global Controllability for Polynomial Systems"
+    type: paper
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.25468168"
+    location: "https://doi.org/10.5281/zenodo.25468168"
+    relationship: background
+    note: "The pinned gc13 library is used for reusable components. The classification theorem of that manuscript is not assumed."
+status:
+  scope: "The complete Theorem 1.1; the single registry statement is FixedInputRegistry.theorem_1_1."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0, pinned Lake dependencies, clean builds and kernel replay."
+  notes: "AI-assisted formalization and verification. The formal statement and proof are separately named and compared."
+review:
+  status: "Local Lean build and independent kernel replay of the proof development"
+  notes: "The repository documents the original proof checks and paper crosswalk. No external peer review is claimed."
+alignment:
+  namespace: "FixedInputRegistry"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "FixedInputRegistry.theorem_1_1"
+      module: "FixedInput.Palomar.Solution"
+      status: "proved"
