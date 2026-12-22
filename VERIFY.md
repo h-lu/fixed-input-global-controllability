@@ -10,7 +10,7 @@ for the quantifiers and the changes to the construction. See
 ## Recorded result
 
 Lean 4.36.0 compiled all 63 library files. The Lake build and the fresh
-compilation gave the same export of 66,883 declarations, including
+compilation gave the same export of 66,892 declarations, including
 dependencies. All six replay commands accepted it. All six rejected the
 mistyped control. The [502 axiom reports](verification/axioms.txt) show
 that the main theorem uses only `propext`, `Classical.choice` and

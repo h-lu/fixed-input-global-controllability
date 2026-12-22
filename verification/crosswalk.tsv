@@ -1,6 +1,6 @@
 reference	pages	declaration	source	line	proof	role	description
-Theorem 1.1	p. 2	FixedInput.theorem_1_1	FixedInput.lean	15	root	assertion	Full theorem with no hypotheses
-Theorem 1.1	p. 2	FixedInput.exists_model	FixedInput.lean	9	dependency	construction	Single witness dimension and dynamics from the universal table
+Theorem 1.1	p. 2	FixedInput.theorem_1_1	FixedInput.lean	19	root	assertion	Full theorem with no hypotheses
+Theorem 1.1	p. 2	FixedInput.exists_model	FixedInput.lean	13	dependency	construction	Single witness dimension and dynamics from the universal table
 Theorem 1.1	p. 2	FixedInput.from_model	FixedInput/Classification.lean	75	dependency	reduction	Assemble the general and family statements from a realized model
 (1.1)	p. 1	FixedInput.rational_syntax	FixedInput/Syntax.lean	46	additional	equivalence	The valid tables represent exactly rational polynomial fields in state and scalar input
 (1.2)	pp. 1–2	FixedInput.word_iff	FixedInput/Words.lean	24	dependency	equivalence	Convert positive durations to strict cuts and back, preserving the same time and endpoints
@@ -15,8 +15,8 @@ Theorem 1.1	p. 2	FixedInput.from_model	FixedInput/Classification.lean	75	depende
 §2, (2.1)	pp. 5–6	FixedInput.Upper.both	FixedInput/Upper.lean	111	additional	bound	Establish both arithmetical upper bounds on valid codes
 §3.1, (3.1)	pp. 6–7	FixedInput.prime_computable	FixedInput/Arithmetic.lean	43	dependency	effectiveness	Compute the prime at index e starting at 2
 §3.1, (3.1)	pp. 6–7	FixedInput.triple_re	FixedInput/Arithmetic.lean	68	dependency	effectiveness	Enumerate the gain, cost and prime triples using bounded simulations
-§3.1, (3.1)	pp. 6–7	FixedInput.presented	FixedInput/DPRM.lean	10	dependency	construction	Apply DPRM and obtain a finite quadratic presentation over integers
-§3.1, (3.1)	pp. 6–7	FixedInput.universal	FixedInput/DPRM.lean	27	dependency	construction	Fix one homogeneous table with the three specified projection positions
+§3.1, (3.1)	pp. 6–7	FixedInput.presented	FixedInput/DPRM.lean	14	dependency	construction	Apply DPRM and obtain a finite quadratic presentation over integers
+§3.1, (3.1)	pp. 6–7	FixedInput.universal	FixedInput/DPRM.lean	31	dependency	construction	Fix one homogeneous table with the three specified projection positions
 §3.1, (3.1)	pp. 6–7	FixedInput.Table.selected_decode	FixedInput/Budget.lean	24	dependency	equivalence	Recover a halting prefix and the gain and cost from a selected solution
 (3.2)	p. 7	FixedInput.Table.finite	FixedInput/Budget.lean	50	dependency	bound	Uniform upper bound for all witnesses when the threshold condition fails
 (3.2)	p. 7	FixedInput.Table.high	FixedInput/Budget.lean	60	dependency	construction	Obtain arbitrarily high gain at a mean strictly inside the allowed interval
@@ -99,4 +99,4 @@ Consequences of (1.4)	p. 2	FixedInput.Paper.Family.below	FixedInput/Consequences
 Consequences of (1.4)	p. 2	FixedInput.Paper.Family.at_one_failure	FixedInput/Consequences.lean	79	additional	consequence	Invariant set at 1 for every non-total index
 Tests of (1.4)	p. 2	FixedInput.Paper.index_zero	FixedInput/Consequences.lean	87	additional	test	Program 0 is total and selects prime 2
 Tests of (1.4)	p. 2	FixedInput.Paper.index_eleven	FixedInput/Consequences.lean	94	additional	test	Program 11 is non-total and selects prime 37
-Tests of (1.4)	p. 2	FixedInput.threshold_checks	FixedInput.lean	21	additional	test	Exhibit both threshold outcomes in one family, with trapping at 1 and recovery at 2 for code 11
+Tests of (1.4)	p. 2	FixedInput.threshold_checks	FixedInput.lean	25	additional	test	Exhibit both threshold outcomes in one family, with trapping at 1 and recovery at 2 for code 11

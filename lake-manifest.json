@@ -7,10 +7,10 @@
    "type": "git",
    "subDir": "formalization",
    "scope": "",
-   "rev": "fe764f7e92ebd0208a569c64db94366dd6eed103",
+   "rev": "b11f5209a810b111258bb57a7ea1ac5a2f891b1e",
    "name": "gc13",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "fe764f7e92ebd0208a569c64db94366dd6eed103",
+   "inputRev": "b11f5209a810b111258bb57a7ea1ac5a2f891b1e",
    "inherited": false,
    "configFile": "lakefile.toml"
   },

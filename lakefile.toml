@@ -5,7 +5,7 @@ defaultTargets = ["FixedInput"]
 [[require]]
 name = "gc13"
 git = "https://github.com/h-lu/polynomial-global-controllability.git"
-rev = "fe764f7e92ebd0208a569c64db94366dd6eed103"
+rev = "b11f5209a810b111258bb57a7ea1ac5a2f891b1e"
 subDir = "formalization"
 
 [[lean_lib]]

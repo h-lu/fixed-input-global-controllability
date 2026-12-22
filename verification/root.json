@@ -1,8 +1,8 @@
 {
   "accepted": {
     "exit": 0,
-    "sha256": "a89866df50458e0d5efdfc0cf4fc22527f587be4b3906c25dcf2dc251d957cce",
-    "verdict": "con-ron: accepted 64520 declarations (--verified)"
+    "sha256": "ff8136253d70bf4b219f64294a5b731d531ecb80a27a39660fdeabc934a4076f",
+    "verdict": "con-ron: accepted 64529 declarations (--verified)"
   },
   "additional_local_theorems": [
     "FixedInput.Coefficient.neg",
@@ -40,7 +40,7 @@
       "root": 1
     },
     "rows": 101,
-    "sha256": "f7fab6b86d6f9feaa9280683be8aecbe3b3b61fcc2251253643e80a904cbdba9"
+    "sha256": "2b493f956ea1a936fe3e330246a649692b7d4596b21058c9c0f1f709ae9dfe7d"
   },
   "library_dependencies_tested": [
     "GC.Arithmetic.not_total_complete",
@@ -69,8 +69,8 @@
   "only_root": "FixedInput.theorem_1_1",
   "rejected": {
     "exit": 1,
-    "sha256": "9d081701596e122f68583fdb28cfb30ada516dabe5b6fbe312ab6da6700e1af2",
-    "verdict": "con-ron: rejected: type mismatch in declaration [at thm FixedInput.theorem_1_1, fold position 64549] (--verified)"
+    "sha256": "49b0829ec043bff07dd11cd3fffbc1f8262c2ed684e974be984abc71eb9a4a41",
+    "verdict": "con-ron: rejected: type mismatch in declaration [at thm FixedInput.theorem_1_1, fold position 64558] (--verified)"
   },
   "substituted_proof": "FixedInput.exists_model"
 }

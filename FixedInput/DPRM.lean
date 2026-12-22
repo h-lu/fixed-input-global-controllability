@@ -1,6 +1,10 @@
-import FixedInput.Table
-import Hilbert10.DPRM
-import Hilbert10.NormalForm
+module
+
+public import FixedInput.Table
+public import Hilbert10.DPRM
+public import Hilbert10.NormalForm
+
+@[expose] public section
 
 /- The pinned DPRM port uses ordinary Lean imports. Keep the boundary here. -/
 noncomputable section

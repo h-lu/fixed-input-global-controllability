@@ -1,4 +1,8 @@
-import Init
+module
+
+public import Init
+
+@[expose] public section
 
 /- Two proofs with distinct closed types. The harness substitutes the
 first proof for the second in a separate copy of this export. -/

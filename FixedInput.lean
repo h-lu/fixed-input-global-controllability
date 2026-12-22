@@ -1,6 +1,10 @@
-import FixedInput.DPRM
-import FixedInput.Classification
-import FixedInput.Consequences
+module
+
+public import FixedInput.DPRM
+public import FixedInput.Classification
+public import FixedInput.Consequences
+
+@[expose] public section
 
 /-! The 16-page v1.0.0 paper, Theorem 1.1. The theorem below has no
 hypotheses. Its statement is isolated in FixedInput.Statement. -/

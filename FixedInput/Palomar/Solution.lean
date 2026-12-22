@@ -1,4 +1,8 @@
-import FixedInput
+module
+
+public import FixedInput
+
+@[expose] public section
 
 /-! This wrapper names precisely the theorem proved by the main development. -/
 namespace FixedInputRegistry

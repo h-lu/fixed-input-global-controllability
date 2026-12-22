@@ -42,6 +42,7 @@ The badge tracks a separate GitHub Actions run of the checked build and replay.
 ## Version and related work
 
 - **`v1.0.0`** is the first public release of this repository: the 16-page PDF with the revised abstract and its matching source.
+- Public records: [Zenodo](https://doi.org/10.5281/zenodo.25502779) and [Hexagon](https://hexagonmath.org/2612.05599v1).
 - This is a separate paper from the related [The Exact Complexity of Global Controllability for Polynomial Systems, v1.1.2](https://doi.org/10.5281/zenodo.25468168).
 
 To rebuild the PDF, run `pdflatex fixed-input-controllability.tex` from `paper/` three times.

@@ -1,4 +1,8 @@
-import FixedInput.Statement
+module
+
+public import FixedInput.Statement
+
+@[expose] public section
 
 /-! Statement-only challenge for the Palomar comparator, not a proof. -/
 namespace FixedInputRegistry

@@ -13,7 +13,7 @@ PAPER = {
     "pdf": "109a34672f1f7ca77c4f83a92b555fbb871e45de765180fb4f12935e6792f2ee",
     "tex": "65340ddcbadda30524b78d2adf9c69ce4bbc877fb2c370ce42439626940d1314",
 }
-DIRECT = "fe764f7e92ebd0208a569c64db94366dd6eed103"
+DIRECT = "b11f5209a810b111258bb57a7ea1ac5a2f891b1e"
 MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 STRICT = ["-DautoImplicit=false", "-DwarningAsError=true"]
 MODULES = [Path("FixedInput.lean"), *sorted(Path("FixedInput").glob("*.lean"))]

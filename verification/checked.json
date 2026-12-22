@@ -13,7 +13,7 @@
       "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
       "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
       "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
-      "gc13": "fe764f7e92ebd0208a569c64db94366dd6eed103",
+      "gc13": "b11f5209a810b111258bb57a7ea1ac5a2f891b1e",
       "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
       "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
       "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
@@ -33,19 +33,19 @@
       "Quot.sound",
       "propext"
     ],
-    "bytes": 532749897,
+    "bytes": 532808858,
     "counts": {
       "axiom": 3,
       "ctors": 1234,
-      "def": 12739,
+      "def": 12741,
       "opaque": 2,
       "quot": 4,
       "recs": 1077,
-      "thm": 50749,
+      "thm": 50756,
       "types": 1075
     },
-    "declarations": 66883,
-    "expressions": 9454331,
+    "declarations": 66892,
+    "expressions": 9455132,
     "fresh_modules": 63,
     "leanexport_sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
     "metadata": {
@@ -65,7 +65,7 @@
       "Lean.opaqueId",
       "String.Internal.append"
     ],
-    "sha256": "6e406f2744cdbfd6c28737bacb5913a7ad6463b21216eeccebc42d2014302693",
+    "sha256": "7188c1d4ec84ac92fb77c89e114051d99ffd82d30b87b147dcb62b644c86da3a",
     "signature": "FixedInput.theorem_1_1 : FixedInput.Paper.Theorem_1_1",
     "statement_bytes": 158407964,
     "statement_sha256": "47d5e14c4d103f3fdd3890b301cb54f4004ecfd12a3397007b13f72ff2856257",
@@ -82,7 +82,7 @@
       ],
       "positive_exit": 0,
       "tool_sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193",
-      "verdict": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-leche: accepted 64568 declarations (--verified)"
+      "verdict": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-leche: accepted 64577 declarations (--verified)"
     },
     "con-ron": {
       "exit": 0,
@@ -94,7 +94,7 @@
       ],
       "positive_exit": 0,
       "tool_sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
-      "verdict": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 64568 declarations (--verified)"
+      "verdict": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 64577 declarations (--verified)"
     },
     "lean4lean": {
       "exit": 0,
@@ -105,7 +105,7 @@
       ],
       "positive_exit": 0,
       "tool_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
-      "verdict": "checked 64569 declarations"
+      "verdict": "checked 64578 declarations"
     },
     "leanchecker": {
       "exit": 0,
@@ -140,7 +140,7 @@
     }
   },
   "source_sha256": {
-    "FixedInput.lean": "9ff4ebe9e3620a8d053348f3ef936958927ab561de16676216b27ff4cde3328f",
+    "FixedInput.lean": "6ee6f4ad1f2082708a8608192ffe0f01fcd45fe66909be7f99fdd0263fe63766",
     "FixedInput/Arithmetic.lean": "b799084e9492d9b7f317eadedec80e694465a7b761ca5283bb79cae48dc17dd5",
     "FixedInput/Barrier.lean": "0b73c5bf062c5bea26a9469c9d8bcd5bf60d520d20263d5fa3d3c27a8231a2cf",
     "FixedInput/Body.lean": "b242a4bcd167a8ecf7a854078db7de43ea3179c46f645b3f97b83aaf49447e9c",
@@ -154,7 +154,7 @@
     "FixedInput/Consequences.lean": "8ea9c4b41f547ea569849bc8791843d5d035c382e2657238f33ccfa19f9c6259",
     "FixedInput/Core.lean": "349ce869d5f18ae679cd6656a3a7e719bb634a83f53d01bbaf94279b6e0fcbb5",
     "FixedInput/CoreMove.lean": "7f1eca4ad5fb26aaf150c8de5048cca09b501259b7271d7afe4bfab6d343698f",
-    "FixedInput/DPRM.lean": "ab3a2349159c8bdc60a51341a6f3f2e9fbace3f7ba093e57ae1d9e40b1c2896c",
+    "FixedInput/DPRM.lean": "2a2fbf2a418d7a2e1aecc6b69eef29feddd84a3f20276ff5373684bc6df83ca1",
     "FixedInput/Differentiate.lean": "6d7a8e157aa59d1c5fbec7e7ff1f4ca236be0dd8bff8836a04d5ceafd738d8ff",
     "FixedInput/Dimension.lean": "aa9e79498872f0ac602a566214f1d6bb9637c3606175c70c5ccb8a040f98ebbe",
     "FixedInput/Duration.lean": "309faf22f5accafb68b13c03a23cccf97a99c4a7f60d0ba4db9836b968884f48",
@@ -203,14 +203,14 @@
     "FixedInput/Vertical.lean": "5415f8403ccebeceb57403f99a21dca678442bd7be79d75ab7a8ac52d20475b1",
     "FixedInput/Wire.lean": "7c5f3cc97305f24ba94f390f2a695a4eafa0acce689253bf10067b0093e0e51a",
     "FixedInput/Words.lean": "69f23fbf9cec292f52e76ce7fd758c8364281d08121ca502404056f82f072506",
-    "lake-manifest.json": "f288ba0992db5c56c06375b0e52fb9b620add68926efac85182cc6b20f69b71f",
-    "lakefile.toml": "3be88dd4e94929e9808122d9d4dbe00f754a0c6e3b4e77347af0b05d993fce78",
+    "lake-manifest.json": "2243296890efc85180b7aebb8f007f5d16f2dc6006855b929ecd7b1b2c31f479",
+    "lakefile.toml": "f4fc44c95f08842a2aeff39d6d73bb77884228fc8cad88c6481fe1f17cd91828",
     "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "paper/fixed-input-controllability.pdf": "109a34672f1f7ca77c4f83a92b555fbb871e45de765180fb4f12935e6792f2ee",
     "paper/fixed-input-controllability.tex": "65340ddcbadda30524b78d2adf9c69ce4bbc877fb2c370ce42439626940d1314",
-    "scripts/ReplayControls.lean": "e7e983ffa5cf4354e5df1b48fb00aac1469729941c14d2819e7a1826737347b1",
+    "scripts/ReplayControls.lean": "b93f4534223ab31a13ca8654b76154754b067a0ed88a1c5850e711bc54bc85ef",
     "scripts/check.py": "ce31c8530b26ca5a8a98cc11a2e9cd563bbb92628e4201d2c0d806b483792093",
-    "scripts/inventory.py": "e19b9e462c80be38c106b6e0aeb2dd674e07395d0892ea87b9f6f2e6af0396b0",
+    "scripts/inventory.py": "ebe06f751b5e6fbe1d442d66799f55ea6e4bafb89ccfb993e96c4e6e4930663e",
     "scripts/proof_stream.py": "f80b359e6604f37eeb3f2f332a4924cb51be3ed3dbab3ed4539d9fb25ff7325d",
     "scripts/replay.py": "c0e59487d543b3f75de72688f94cd872e46c2f8008b8366597f19894c51e25ee",
     "scripts/targets.txt": "f64924ae7f5f1885083c0a14bcf0b5c29b4831500bbf6a35906f7c7364731421"
@@ -506,7 +506,7 @@
     "FixedInput.equal_rates": "FixedInput/Orbit.lean:13",
     "FixedInput.error_estimates": "FixedInput/Lattice.lean:63",
     "FixedInput.error_nn": "FixedInput/Lattice.lean:60",
-    "FixedInput.exists_model": "FixedInput.lean:9",
+    "FixedInput.exists_model": "FixedInput.lean:13",
     "FixedInput.expand_penalty": "FixedInput/Coefficients.lean:84",
     "FixedInput.expand_power": "FixedInput/Coefficients.lean:100",
     "FixedInput.expand_translated": "FixedInput/Coefficients.lean:123",
@@ -620,7 +620,7 @@
     "FixedInput.power_identity": "FixedInput/Core.lean:92",
     "FixedInput.precision_ge": "FixedInput/Selection.lean:74",
     "FixedInput.prepare_cont": "FixedInput/Shift.lean:129",
-    "FixedInput.presented": "FixedInput/DPRM.lean:10",
+    "FixedInput.presented": "FixedInput/DPRM.lean:14",
     "FixedInput.prime_computable": "FixedInput/Arithmetic.lean:43",
     "FixedInput.prime_ge": "FixedInput/Selection.lean:14",
     "FixedInput.prime_injective": "FixedInput/Arithmetic.lean:21",
@@ -689,8 +689,8 @@
     "FixedInput.term_empty": "FixedInput/Terms.lean:84",
     "FixedInput.term_tail": "FixedInput/Shift.lean:16",
     "FixedInput.term_tuple": "FixedInput/Terms.lean:80",
-    "FixedInput.theorem_1_1": "FixedInput.lean:15",
-    "FixedInput.threshold_checks": "FixedInput.lean:21",
+    "FixedInput.theorem_1_1": "FixedInput.lean:19",
+    "FixedInput.threshold_checks": "FixedInput.lean:25",
     "FixedInput.travel_cont": "FixedInput/Transport.lean:37",
     "FixedInput.travel_flow": "FixedInput/Transport.lean:60",
     "FixedInput.triple_re": "FixedInput/Arithmetic.lean:68",
@@ -698,7 +698,7 @@
     "FixedInput.turns_diff": "FixedInput/Body.lean:53",
     "FixedInput.uniform_flat": "FixedInput/Uniform.lean:45",
     "FixedInput.unit_coord": "FixedInput/Lattice.lean:86",
-    "FixedInput.universal": "FixedInput/DPRM.lean:27",
+    "FixedInput.universal": "FixedInput/DPRM.lean:31",
     "FixedInput.valid_computable": "FixedInput/Classification.lean:15",
     "FixedInput.valid_paper": "FixedInput/Syntax.lean:19",
     "FixedInput.value_diff": "FixedInput/Terms.lean:87",

@@ -29,6 +29,7 @@ The SHA-256 digests are
    references that public repository as a pinned dependency and does
    not bundle or relicense its sources. Review rights separately before
    redistribution.
+   The current Palomar-compatible build pins [b11f520](https://github.com/h-lu/polynomial-global-controllability/tree/b11f5209a810b111258bb57a7ea1ac5a2f891b1e/formalization), derived from that baseline. Its only changes are the module-system adaptation of the Apache-2.0 `Vendor/Hilbert10` sources, including import and visibility adjustments. The other material in the dependency is unchanged. No third-party code is relicensed.
 2. [stlc3-switching-complexity](https://github.com/h-lu/stlc3-switching-complexity),
    [pinned audit link](https://github.com/h-lu/stlc3-switching-complexity/blob/9771a3c9c974dfcc548f23e8edcaeb8bad60ea47/formal/mcss19/audit/VERIFY.md),
    [coverage](https://github.com/h-lu/stlc3-switching-complexity/blob/main/verification/palomar/coverage.md)
