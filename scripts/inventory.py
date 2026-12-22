@@ -15,6 +15,8 @@ PAPER = {
 }
 DIRECT = "b11f5209a810b111258bb57a7ea1ac5a2f891b1e"
 MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+GC13_CONFIG = Path("scripts/gc13.toml")
+GC13_BUILD = "../../../../.lake/build/gc13"
 STRICT = ["-DautoImplicit=false", "-DwarningAsError=true"]
 MODULES = [Path("FixedInput.lean"), *sorted(Path("FixedInput").glob("*.lean"))]
 THEOREM = re.compile(r"^(?:@\[.*?\] )?(?:theorem|lemma) ([^\s:(]+)")
@@ -22,7 +24,7 @@ IMPORT = re.compile(r"^(?:public )?import ([\w.]+)$", re.M)
 
 
 def sources():
-    files = [*MODULES, Path("lakefile.toml"), Path("lake-manifest.json"),
+    files = [*MODULES, Path("lakefile.toml"), Path("lake-manifest.json"), GC13_CONFIG,
              Path("lean-toolchain"), *sorted(Path("scripts").glob("*.py")),
              Path("scripts/ReplayControls.lean"), Path("scripts/targets.txt")]
     for ext, expected in PAPER.items():
@@ -86,6 +88,11 @@ def locked():
     packages = {p["name"]: p for p in manifest["packages"]}
     require(packages["gc13"]["rev"] == DIRECT and packages["mathlib"]["rev"] == MATHLIB
             and packages["gc13"]["subDir"] == "formalization", "Dependency revision drift")
+    base = ROOT / ".lake/packages/gc13/formalization"
+    require(manifest["packagesDir"] == ".lake/packages" and
+            (base / packages["gc13"]["configFile"]).resolve() == ROOT / GC13_CONFIG and
+            (base / GC13_BUILD).resolve() == ROOT / ".lake/build/gc13",
+            "Expected the project-local gc13 configuration and build directory")
     for pkg in packages.values():
         require(pkg["type"] == "git" and re.fullmatch(r"[0-9a-f]{40}", pkg["rev"]),
                 f"Unpinned package {pkg['name']}")
@@ -101,5 +108,15 @@ def package_paths(packages):
         require(rev == pkg["rev"], f"Wrong revision for {name}")
         status = subprocess.check_output([*cmd, "status", "--porcelain"], text=True)
         require(not status, f"Modified dependency {name}\n{status}")
-        paths[name] = (dest / (pkg.get("subDir") or "") / ".lake/build/lib/lean").resolve()
+        base = dest / (pkg.get("subDir") or "")
+        build = ".lake/build"
+        if name == "gc13":
+            # Only relocate build products. Check every other byte against the pinned package.
+            build = GC13_BUILD
+            line = f'buildDir = "{build}"\n'.encode()
+            config = GC13_CONFIG.read_bytes()
+            require(config.count(line) == 1 and
+                    config.replace(line, b"") == (base / "lakefile.toml").read_bytes(),
+                    "gc13 configuration differs from upstream beyond buildDir")
+        paths[name] = (base / build / "lib/lean").resolve()
     return paths

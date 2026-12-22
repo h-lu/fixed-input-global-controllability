@@ -12,7 +12,7 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "b11f5209a810b111258bb57a7ea1ac5a2f891b1e",
    "inherited": false,
-   "configFile": "lakefile.toml"
+   "configFile": "../../../../scripts/gc13.toml"
   },
   {
    "url": "https://github.com/leanprover-community/mathlib4.git",

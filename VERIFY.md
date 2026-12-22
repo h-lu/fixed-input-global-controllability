@@ -48,8 +48,17 @@ export MATHLIB_CACHE_DIR="$PWD/.work/mathlib-cache"
 lake exe cache get
 ```
 
-There is no need to update the dependency manifest. Once the packages
-and toolchain are present the checks work locally. All validation output
+Use the committed manifest. Its `gc13` entry selects
+[`scripts/gc13.toml`](scripts/gc13.toml) relative to
+`.lake/packages/gc13/formalization`. Both the configuration and its
+`buildDir` resolve inside this project. Lake reads the original pinned
+sources and writes the dependency's outputs to `.lake/build/gc13`.
+This lets the Palomar Solution build run with the entire dependency
+checkout read-only. The inventory checks that removing the single
+`buildDir` line reproduces the upstream Lakefile byte for byte.
+Regenerating the manifest with `lake update` loses this setting.
+
+With the packages and toolchain installed, all checks run locally. Output
 goes in a new `.work/check-…` directory printed at startup. Lake uses
 `.lake` for its build. Allow about 1 GiB of scratch space per full run
 in addition to the build and dependencies. The checkers run sequentially.
@@ -58,6 +67,7 @@ The receipt appears only after the last check passes.
 | Command | What it checks |
 | --- | --- |
 | `lake --no-cache build` | Compiles the pinned Lean library. |
+| `lake build FixedInput.Palomar.Solution` | Builds the registry proof wrapper. Palomar compiles the separate Challenge directly against trusted imports. |
 | `python3 scripts/check.py --compile-only` | Also checks paper hashes, loaded package commits, local source inventory, theorem type and Lean axiom reports. Stops before independent replay. |
 | `python3 scripts/check.py` | Performs the checks above, a fresh rebuild, statement comparison, proof inventory, controls and six replays. |
 | `python3 scripts/check.py --match` | Performs the full check and also requires equality with [the recorded receipt](verification/checked.json), including platform-specific tool hashes. |
