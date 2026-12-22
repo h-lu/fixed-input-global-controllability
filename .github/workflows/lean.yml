@@ -27,5 +27,8 @@ jobs:
         run: |
           sha256sum --check --strict verification/files.sha256
           python3 scripts/check.py
+      - name: Check the standalone Palomar statement snapshot
+        run: |
+          head -n "$(wc -l < FixedInput/Statement.lean)" FixedInput/Palomar/Challenge.lean | diff -u FixedInput/Statement.lean -
       - name: Check the Palomar solution wrapper
         run: lake env lean -DwarningAsError=true FixedInput/Palomar/Solution.lean
