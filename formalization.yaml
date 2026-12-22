@@ -57,3 +57,7 @@ alignment:
       lean: "FixedInputRegistry.theorem_1_1"
       module: "FixedInput.Palomar.Solution"
       status: "proved"
+related_formalizations:
+  - id: "https://github.com/h-lu/polynomial-global-controllability/tree/b11f5209a810b111258bb57a7ea1ac5a2f891b1e/formalization"
+    relationship: builds-on
+    note: "This is the exact gc13 Lake dependency; its reusable program, flow, and certificate components are used, but its global-controllability classification theorem is not assumed."
