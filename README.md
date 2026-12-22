@@ -2,7 +2,7 @@
 
 [![Lean verification](https://github.com/h-lu/fixed-input-global-controllability/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/fixed-input-global-controllability/actions/workflows/lean.yml)
 
-[Read the paper (PDF)](paper/fixed-input-controllability.pdf) · [LaTeX source](paper/fixed-input-controllability.tex) · [First public version, v1.0.0](../../tree/v1.0.0)
+[Read the current paper (PDF)](paper/current/fixed-input-controllability.pdf) · [LaTeX source](paper/current/fixed-input-controllability.tex) · [First public version, v1.0.0](../../tree/v1.0.0)
 
 ## The question
 
@@ -41,6 +41,7 @@ The badge tracks a separate GitHub Actions run of the checked build and replay.
 
 ## Version and related work
 
+- **Current PDF and LaTeX** add the author information and AI-use declaration without changing the mathematical text. The original PDF and source in `paper/` are retained as the frozen Lean/Palomar verification inputs.
 - **`v1.0.0`** is the first public release of this repository: the 16-page PDF with the revised abstract and its matching source.
 - Public records: [Zenodo](https://doi.org/10.5281/zenodo.25502779) and [Hexagon](https://hexagonmath.org/2612.05599v1).
 - This is a separate paper from the related [The Exact Complexity of Global Controllability for Polynomial Systems, v1.1.2](https://doi.org/10.5281/zenodo.25468168).

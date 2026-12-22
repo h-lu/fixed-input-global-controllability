@@ -1,0 +1,1168 @@
+\documentclass[11pt]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,color,hyperref}
+\definecolor{ink}{rgb}{0.05,0.24,0.45}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The Exact Complexity of Global Controllability for Polynomial Systems with Two Fixed Input Values}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GC}{\mathsf{GC}}
+\newcommand{\Tot}{\mathsf{Tot}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cL}{\mathcal L}
+\title[Global controllability with two fixed input values]{The Exact Complexity of Global Controllability for Polynomial Systems with Two Fixed Input Values}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\email{luhaibo1985@gmail.com}
+\date{December 22, 2026}
+\begin{document}
+\begin{abstract}
+Suppose the input to a polynomial control system can take only the
+two values $-1$ and $+1$. We may choose the order of the inputs and
+how long to hold each one, but we may switch only finitely many times.
+Given the system, can we decide whether every initial state can be
+steered exactly to every target, with no prescribed arrival time?
+For systems with rational coefficients this problem is
+$\Pi^0_2$-complete, and its complement is $\Sigma^0_2$-complete,
+under computable many-one reductions. This remains true in fixed
+dimension for systems with integer quadratic drift, one additive
+input, and just one varying coefficient. In the family that proves
+hardness, the input pair $\{-C,+C\}$ suffices for every $C>1$.
+Below $C=1$, even measurable inputs in $[-C,C]$ do not suffice.
+At the threshold $C=1$, global controllability holds exactly when
+the encoded program halts on every input.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:main}
+A scalar input restricted to $-1$ and $+1$ selects between
+two vector fields. Starting at $P$, we may follow either field,
+switch finitely often and stop at a time of our choice.
+Can we reach $Q$ exactly for every ordered pair $(P,Q)$?
+For polynomial systems we prove that this problem is equivalent
+under computable many-one reductions to deciding whether a
+program halts on every input.
+
+We consider systems
+\begin{equation}\label{eq:system}
+       \dot X=f(X,U),\qquad X\in\R^n,\quad U\in\R,\quad
+       f\in\Q[X,U]^n .
+\end{equation}
+A code gives $n\ge1$ and a finite list of monomials with
+rational coefficients. To compare different amplitudes,
+for $C>0$ let $\GC_C(f)$ mean
+\begin{equation}\label{eq:gc}
+ \forall P,Q\in\R^n\ \exists \ell\in\N\
+ \exists \sigma\in\{-1,1\}^\ell\
+ \exists t\in(0,\infty)^\ell
+ \quad P\xrightarrow{(C\sigma_i,t_i)_{i=1}^\ell}Q .
+\end{equation}
+The arrow requires an absolutely continuous solution on
+$[0,\sum_i t_i]$ satisfying \eqref{eq:system} almost everywhere
+with the indicated successive constant inputs. The empty word
+leaves the state fixed. The decision problem fixes $C=1$
+before the system is given.
+
+A set of codes is $\Pi^0_2$ if its membership test has the form
+$\forall i\,\exists j\,R(e,i,j)$ over natural numbers with
+$R$ decidable. Complements give $\Sigma^0_2$. Completeness means
+membership and hardness under total computable many-one
+reductions. Fix a standard effective numbering of programs.
+Write $\Tot$ for the indices of programs halting on all
+natural number inputs and $\kappa_e$ for the $(e+1)$st prime,
+starting at $e=0$.
+
+We determine the successful amplitudes for a family in which
+only one coefficient varies.
+
+\begin{theorem}\label{th:main}
+For \eqref{eq:system} with the fixed input set $\{-1,1\}$,
+global controllability is $\Pi^0_2$-complete and its failure
+is $\Sigma^0_2$-complete. Both conclusions hold on a single
+decidable family in a fixed dimension $n$, of the form
+\begin{equation}\label{eq:family}
+       f_e(X,U)=g_*(X)+\kappa_e^2 X_{i_1}X_{i_2}e_{i_3}+e_n U ,
+\end{equation}
+where $e_j$ is the $j$th coordinate vector. The distinct
+indices $i_1,i_2,i_3<n$ and $g_*\in\Z[X]^n$ are fixed,
+with $\deg g_*\le2$, $g_*(0)=0$ and the indicated quadratic
+coefficient zero in $g_*$. Every member has complete solutions
+in both time directions for locally essentially bounded
+measurable inputs. For every $e$,
+\begin{equation}\label{eq:answer}
+ \{C>0:\GC_C(f_e)\}=
+ \begin{cases}
+ [1,\infty),&e\in\Tot,\\
+ (1,\infty),&e\notin\Tot .
+ \end{cases}
+\end{equation}
+For each excluded $C$ there is a closed set strictly
+contained in $\R^n$, with zero in its interior, that is
+forward invariant even for measurable inputs in $[-C,C]$.
+\end{theorem}
+
+The values $-2$ and $+2$ suffice for every member of
+\eqref{eq:family}. Thus all members are controllable with
+unrestricted amplitudes. The infimum in \eqref{eq:answer}
+is always $1$, yet deciding whether it is attained with
+$-1$ and $+1$ is $\Pi^0_2$-complete.
+
+\subsection{Exact steering with two input values}
+For the rotation system $\dot R=(A+UB)R$ on $\mathrm{SO}(3)$,
+any prescribed $C>0$ suffices if $A,B\in\mathfrak{so}(3)$
+are linearly independent. Indeed, $A-CB$ and $A+CB$ are then
+independent. D'Alessandro \cite[preprint, \S1, (2)--(3), and \S\S3--4]{DA}
+factors any rotation $R_1R_0^{-1}$ into a finite product of
+exponentials of these generators. By periodicity one may take all
+durations positive, so finitely many switches between $-C$
+and $+C$ suffice to steer $R_0$ to $R_1$.
+
+In Brunovsk\'y and Lobry \cite[pp.~96--99, Proposition~I-2]{BL},
+the amplitude may depend on the target set. They add a bounded
+continuous term $h(t,X,U)$ locally Lipschitz in $X$ to a
+controllable linear system with continuous coefficients and one
+input on $[0,T]$. For each compact $K\subset\R^n$ one can
+choose $C>0$ so that every point of $K$ is reachable from
+zero at time $T$ by finite switching between $-C$ and $+C$.
+In \eqref{eq:gc} a single amplitude must serve all pairs
+in $\R^n$, and the arrival time may depend on the pair.
+
+\subsection{Decision problems for exact steering}
+Given matrices $A_1,\ldots,A_k$ and vectors $x,y$, all with
+real algebraic entries, can a finite product of
+factors $\exp(t A_i)$ send $x$ to $y$? The index $i$ and
+time $t\ge0$ may vary from factor to factor. Ouaknine, Pouly,
+Sousa-Pinto and Worrell \cite[Definition~1.4 and Theorem~6.1]{OPSW}
+prove this problem undecidable. Each flow fixes zero, so no
+such list gives global controllability on $\R^n$.
+
+In discrete time Blondel and Tsitsiklis
+\cite[\S3, Theorem~2, pp.~485--486]{BT} prove that both
+reachability for a given rational pair and controllability
+to zero from all states are undecidable. In their sign systems
+$x_{j+1}=A_{\operatorname{sgn}(c^\top x_j)}x_j+b u_j$,
+the state selects the matrix and $u_j$ is a real scalar.
+
+Sontag \cite[\S\S2--3]{So} conjectured undecidability and
+recursive enumerability for global controllability of polynomial
+systems on nonsingular algebraic sets with inputs in $\R^m$.
+On Euclidean space Liu and Shevchenko
+\cite[\S2.1, Theorem~6.2 and Corollary~6.3]{LS} prove
+$\Pi^0_1$-hardness for finite piecewise constant controls of
+unrestricted amplitude, even with a constant input matrix.
+Here $\Pi^0_1$ consists of complements of recursively enumerable
+sets. The lower bound implies undecidability and rules out
+recursive enumerability.
+
+Their proof already gives $\Pi^0_1$-hardness with a fixed
+finite alphabet in the nonadditive case. Fix $N$ sufficiently
+large and $d\ge3$ odd. For a rational homogeneous polynomial
+field $F$ of degree $d$ on $\R^N$, their system $\Sigma_F$
+on $\R^{N+1}$ is globally controllable exactly when the origin
+of $\dot x=F(x)$ fails to be globally asymptotically stable
+\cite[(3.6) and Theorem~4.1]{LS}.
+When $\Sigma_F$ is controllable, the construction in
+\cite[\S4.3]{LS} uses only the $2N+2$ standard basis vectors,
+as noted in \cite[\S1.2, p.~4]{Lu}. The number of pieces is
+separately bounded by $2N+2$. In the other case a nonempty
+proper set is forward invariant under all locally essentially
+bounded measurable inputs. Thus the $\Pi^0_1$-completeness
+for the family indexed by $F$ \cite[end of \S6]{LS} persists
+with this alphabet. Assigning distinct integer labels to the
+$2N+2$ fields and interpolating over $\Q$ gives a scalar
+input with the same number of choices.
+
+The system $\Sigma_F$ is homogeneous of degree two in the
+vector input \cite[(3.6)]{LS}. Scaling the vectors by $C>0$
+and durations by $C^{-2}$ preserves each transfer
+\cite[\S1.2, pp.~3--4]{Lu}. In the additive extension
+\cite[proof of Theorem~5.1(ii)]{LS}, the old input becomes
+a state $z$ with $\dot z=u$. The ramps $u=-z^0/\epsilon$ and
+$u=z^1/\epsilon'$ for arbitrary endpoints have no common bound.
+
+Lu \cite[Definition~1.1, Theorem~1.3 and Proposition~5.2]{Lu}
+answers the question of exact complexity in \cite[\S7]{LS} for
+finite words with no common amplitude bound. Global controllability
+and steering in every prescribed positive time are both
+$\Pi^0_2$-complete, even in fixed dimension with integer
+quadratic drift and one additive input. Rational amplitudes
+suffice.
+
+With two fixed values, both fields are locally bounded, so
+leaving a small ball takes positive time. This rules out
+steering in every prescribed positive time. Even the free-time
+argument in \cite[Appendix~A.3, Step~1]{Lu} uses
+$v_*=a/\delta$ in $\dot\alpha=v_*$ to change $\alpha$ by $a$
+while other displacements vanish as $\delta\downarrow0$.
+Under $|v_*|\le C$ the change takes at least $|a|/C$ units
+of time.
+
+\subsection{The critical amplitude}
+Theorem~\ref{th:main} retains the free-time classification
+with the two values fixed before the system is given. In
+\eqref{eq:family} we have $f_e(X,1)-f_e(X,-1)=2e_n$.
+Only one coefficient of the integer quadratic drift varies,
+and it determines whether the infimum $1$ in
+\eqref{eq:answer} is attained.
+As in \cite[\S\S2.2 and~3.1--3.3]{Lu}, we encode halting on
+initial segments by integer solutions and use rotating planes
+to detect proximity to a scaled lattice.
+
+For each $j\in\N$ such that program $e$ halts on $0,\ldots,j-1$
+and each integer $m\ge j^2+1$, consider $j+(C-1)m$. At $C=1$
+these numbers are unbounded above exactly when $e\in\Tot$.
+For $C>1$ take $j=0$ and let $m$ grow. For $C<1$ the quadratic
+lower bound on $m$ gives a finite supremum.
+
+One list of Diophantine equations represents the triples
+$(m,m-j,\kappa_e)$ for all programs
+\cite[Definition~6.1 and Theorem~6.4]{DPRM}. For the positive
+integer formulation see \cite[Basic Theorem, p.~3]{Mat}.
+We select $e$ by a rotation frequency $\kappa_e$ whose square
+enters just one coefficient. When the supremum is finite,
+damping gives a forward invariant sublevel set of a height
+function $V$.
+
+When the supremum is infinite, we first allow $U\in[-C,C]$.
+Small pulses in a periodic linear system let us prescribe
+auxiliary velocities and maintain them over long intervals
+without exceeding the input bound. At a selected integer
+solution we arrange that $V'=-V+2\pi[j+(\mu-1)m]-1$ in
+rescaled time with $U=\mu$, as in \eqref{eq:hold}--\eqref{eq:gain}.
+Choosing $j,m$ first and then $\mu$ just below $C$, we raise
+$V$ above a compact interval of target values. We then
+lower $V$ while adjusting the planar states.
+
+\subsection{From approximation to exact steering}
+In \eqref{eq:family} each velocity for $|U|\le C$ is a
+convex combination of $f_e(X,-C)$ and $f_e(X,C)$. Switching
+to match cell averages approximates a trajectory uniformly
+as the grid is refined.
+The number of switches may diverge, so the argument places
+the endpoint only in the closure of the set reached by finite
+words. Krener \cite[\S3, Example~6, pp.~50--51]{Kr} records
+Lobry's variant of Filippov's example. The input $1/2$ steers
+$(0,0,0)$ to $(1,1,0)$, but switching between $0$ and $1$
+cannot do so.
+
+For $\dot x=M(t)x$ on $\R^n\setminus\{0\}$, Cannarsa and
+Sigalotti \cite[\S1, Theorem~1]{CS} prove that density from
+\emph{every} initial state implies exact controllability. Here
+$M$ is piecewise constant in any given set of real matrices.
+
+In \eqref{eq:family}, allowing all measurable $U\in[-C,C]$
+leaves global controllability unchanged. All words remain
+admissible, and at each excluded amplitude Theorem~\ref{th:main}
+gives a nonempty proper set forward invariant under all these
+inputs. In \eqref{eq:system}, nonlinear dependence on $U$ can
+put intermediate velocities outside the segment joining
+$f(X,-C)$ to $f(X,C)$.
+
+Brunovsk\'y and Lobry \cite[Lemma~I-1, p.~95, and p.~97]{BL}
+used Brouwer's theorem to correct small continuous perturbations
+of the identity and matched cell integrals by switching between
+opposite values. For smooth complete systems
+$\dot X=\sum_i v_i F_i(X)$ of full Lie rank everywhere with
+$v$ in the standard simplex, they obtained finite vertex
+switching near each interior point of the free-time reachable
+set, with positive durations depending smoothly on the target
+\cite[pp.~101--103, Lemma~II-5]{BL}.
+
+Agrachev and Sarychev \cite[\S6.3, Proposition~6.4 of
+the authors' version]{AS}
+consider $L^1$-continuous families on compact parameter sets.
+They replace controls taking values in the convex hull of a
+finite set by piecewise constant controls in the set itself,
+with continuous durations and uniformly close time integrals.
+Proposition~6.5 applies this to solid controllability of the
+reduced system.
+
+For the successful amplitudes in \eqref{eq:answer}, we fix
+the initial state and vary $Y$ in $K=Q+[-1,1]^n$.
+In Section~\ref{sec:steer} we construct an $L^1$-continuous
+family of $[-C,C]$-valued controls of common duration with
+endpoints uniformly close to $Y$ in \emph{all} coordinates.
+On one grid the fraction of each cell spent at $+C$ varies
+continuously with $Y$.
+By additivity, matching cell averages on a sufficiently fine
+grid gives a continuous endpoint map $A$ with
+$\sup_{Y\in K}\norm{A(Y)-Y}_\infty<1$.
+Thus $Y\mapsto Q+Y-A(Y)$ maps $K$ into itself. At a fixed
+point given by Brouwer's theorem, $A(Y)=Q$, so a finite word
+reaches $Q$ exactly.
+
+\noindent\textbf{Organization.}
+Section~\ref{sec:upper} adapts the finite covers and Euler
+estimates of \cite[\S4]{Lu}. We vary only the durations for
+each sign sequence and check polynomial inequalities on rational
+grids. Section~\ref{sec:height} proves the obstruction.
+Section~\ref{sec:driver} constructs the periodic actuator.
+Section~\ref{sec:quadratic} adapts the changes of height in
+\cite[Appendix~A.2]{Lu} to obtain a quadratic drift without
+adding inputs. Section~\ref{sec:steer} proves exact steering.
+
+\noindent\textbf{Conventions and notation.}
+We take $\N=\{0,1,\ldots\}$ and complements among valid codes.
+Norms are Euclidean unless marked $\infty$. A dot denotes time
+differentiation. All state coordinates, including those added
+in the construction, have arbitrary initial and final values.
+
+\section{Finite certificates on compact boxes}\label{sec:upper}
+Our certificates use normal reachability, the existence of
+a word with full rank in the durations. For smooth systems on
+Euclidean space, Grasse and Sussmann deduce this property for
+every pair from global controllability by essentially bounded
+measurable inputs, as stated in \cite[Theorem~4, p.~124]{SQ}.
+
+Call a word \emph{regular} at its initial point if the endpoint
+map has rank $n$ in the durations. We first show that global
+controllability provides a regular word for each pair.
+The key is to apply Sard's theorem to a countable family of maps.
+
+Assume $\GC_1(f)$. From a fixed target $y$ follow the fields
+$-f(\cdot,1)$ and $-f(\cdot,-1)$ for positive durations.
+These backwards words reach every point by time reversal.
+For each nonempty list of signs the backwards endpoint map
+is smooth on its open domain of existence by smooth
+dependence of local flows. If all such maps had rank below $n$ everywhere, their images together with
+$\{y\}$ would form a null set. Thus one map $B$ has rank $n$
+at some $t$. With the signs and durations in reverse order,
+the forward map $F$ satisfies locally
+\[
+        F(B(t),t)=y,\qquad D_t F=-D_x F\,D B(t).
+\]
+A composition of local flows is locally invertible with
+smooth inverse. Thus $D_x F$ is invertible, so $D_t F$
+has rank $n$. Prepending a word from $x$ to $B(t)$ gives
+a regular transfer from $x$ to $y$.
+
+Take closed rational boxes $P,Q$ for the two endpoints, a
+rational $\rho>0$, and a list of $\ell\ge1$ signs with
+rational affine durations positive on $K=[-1,1]^n$.
+Write $\Phi(x,w)$ for the resulting endpoint at $w\in K$. The test asks for existence
+throughout $P\times K$ and
+\begin{equation}\label{eq:local}
+ \max_{P\times Q\times K}
+       \norm{\Phi(x,w)-y-\rho w}_\infty<\rho .
+\end{equation}
+For $(x,y)\in P\times Q$, the map
+$w\mapsto w-(\Phi(x,w)-y)/\rho$ takes $K$ into itself.
+A Brouwer fixed point therefore gives $\Phi(x,w)=y$.
+Conversely at a regular transfer use durations $t+\rho Lw$
+where $L$ is a right inverse of the duration derivative.
+At the given pair the endpoint is $y+\rho w+o(\rho)$,
+uniformly in $w$.
+Small rational $\rho$, rational perturbations of the affine
+durations and sufficiently small boxes containing the pair
+in their interiors give \eqref{eq:local} by continuity.
+
+Rescaling piece $i$ of duration $d_i(w)$ to time one gives
+the field $d_i(w)f(\cdot,\sigma_i)$. On $[-R,R]^n\times K$
+with integer $R>2$, bound the speeds and state Lipschitz
+constants in maximum norm by positive integers $M,L_0$,
+using absolute monomial estimates. For $N\ge1$ Euler
+steps per piece require
+\[
+ \eta=M3^{\ell L_0}/N<1,\qquad
+ \norm{X_j(x,w)}_\infty<R-1
+ \quad (0\le j\le \ell N,\ (x,w)\in P\times K)
+\]
+for the Euler vertices $X_j$, starting at $X_0=x$.
+Require \eqref{eq:local} for $X_{\ell N}$ in place of
+$\Phi$, with right side $\rho-\eta$.
+
+All these tests, including positivity of the durations, are
+strict rational polynomial inequalities on rational boxes.
+For each required inequality $p>0$, compute a rational
+Lipschitz bound $D$ on $p$ using its partial derivatives. A certificate
+supplies a rational grid of mesh $h$ in maximum norm with
+$p(v)>Dh$ at every vertex $v$. This suffices by the Lipschitz
+bound. Conversely, a positive minimum allows such a grid.
+
+On each Euler step the interpolant moves by at most $M/N$
+while in the cube. Its differential residual there is
+at most $L_0 M/N$. Hence the error is at most $M(\exp(\ell L_0)-1)/N<\eta$ by Gronwall's
+inequality. The vertex bound excludes first exit of the
+true path, and a bounded solution continues through the
+end of each piece. Conversely, if \eqref{eq:local} holds
+with existence throughout, compactness gives $R$ with all
+true paths inside radius $R-2$. For large $N$ the same
+estimate excludes first exit of the interpolant and $2\eta$
+is smaller than the strict slack in \eqref{eq:local}.
+
+It follows by compactness that $\GC_1(f)$ is equivalent to
+requiring, for every integer $j\ge1$, a finite list of these
+certificates whose box interiors cover $[-j,j]^{2n}$.
+To check coverage, divide each axis at all box endpoints
+and take one rational point in each product of the resulting
+open intervals and singletons inside the large box. Membership
+in each box interior is constant on each such product. This
+proves the $\Pi^0_2$ bound.
+
+\section{A scalar obstruction at the critical amplitude}\label{sec:height}
+We encode \eqref{eq:answer} by a supremum of affine functions
+of $C$ with integer coefficients. When this supremum is finite
+we obtain a forward invariant set.
+
+\subsection{One fixed list of integer equations}
+The set $\Tot$ is $\Pi^0_2$-complete. Membership asks whether
+each input admits a finite halting time. For hardness, given
+$\forall i\,\exists j\,R(e,i,j)$, compile a program that on $i$
+searches for such a $j$ and halts on finding it.
+
+Let $\mathcal J_e$ consist of the $j\in\N$ for which program $e$ halts
+on $0,\ldots,j-1$. Thus $0\in \mathcal J_e$ and $\mathcal J_e$ is unbounded
+exactly for $e\in\Tot$. The set of triples
+\begin{equation}\label{eq:triples}
+ \{(m,m-j,\kappa_e): e\in\N,\ j\in \mathcal J_e,\ m\in\Z,\ m\ge j^2+1\}
+\end{equation}
+is computably enumerable. At stage $t$ range over
+$e,j,m\le t$ and allow $t$ steps for each required computation.
+By the theorem of Davis, Putnam, Robinson and Matiyasevich
+\cite[Theorem~6.4]{DPRM}, each computably enumerable subset
+of $\Z^a$ is a projection of the integer zeros of an integer
+polynomial. Fix one such polynomial for \eqref{eq:triples}.
+By introducing a fresh variable $z$ and equation $z=uv$
+for each successive product, we obtain integer polynomials
+$P_1,\ldots,P_{N_P}$ of degree at most two. The set
+\[
+ \mathcal S=\{k\in\Z^d:P_1(k)=\cdots=P_{N_P}(k)=0\}
+\]
+projects onto \eqref{eq:triples} in its first three
+coordinates. We use this one list for all programs.
+
+Fix $e$ and put $\kappa=\kappa_e$. The number
+\begin{equation}\label{eq:budget}
+ B_e(C)=\sup_{\substack{k\in\mathcal S\\ k_3=\kappa}}
+      (k_1 C-k_2)
+     =\sup_{\substack{j\in \mathcal J_e,\ m\in\Z\\m\ge j^2+1}}\{j+(C-1)m\}
+\end{equation}
+is finite for $C<1$, since $j-(1-C)(j^2+1)$ is bounded above.
+For $C>1$ take $j=0$ and let $m$ increase. At $C=1$ the
+supremum is infinite exactly for $e\in\Tot$.
+
+\subsection{The rotating planes}
+We want large positive forcing only near scaled copies of
+$k\in\mathcal S$ with $k_3=\kappa$. We first write the
+equations in coordinates adapted to this requirement.
+Section~\ref{sec:quadratic} gives their realization in
+\eqref{eq:family}. Put $\tau=2\pi$,
+$I=\{0,\ldots,d,\diamond\}$, $D=d+2$, $x\in\R^I$ and
+\[
+ R=\sqrt{1+\norm{x}^2},\quad W(t)=(t-6)(7-t),\quad
+ Q_j(x)=x_0^2 P_j(x_1/x_0,\ldots,x_d/x_0).
+\]
+The $Q_j$ are expanded as polynomials, including at $x_0=0$.
+Include the further polynomial
+\begin{equation}\label{eq:select}
+             Q_\diamond(x)=x_3 x_\diamond-x_0^2 .
+\end{equation}
+We sum $Q_j^2$ over $j=1,\ldots,N_P,\diamond$.
+Take $\omega_i=1$ for $i\ne\diamond$ and $\omega_\diamond=\kappa$.
+For $i\in I$ use the matrices and vectors
+\begin{equation}\label{eq:planes}
+ J_i=\begin{pmatrix}0&-1\\ \omega_i^2&0\end{pmatrix},
+ \quad E_i=(1,0)^\top,\quad
+ \Theta_i(x)=\big(\cos(\omega_i x_i),\,
+                 \omega_i^{-1}\sin(\omega_i x_i)\big)^\top .
+\end{equation}
+We use $E,\Theta$ for the lists of these vectors.
+
+Besides $x$ take scalars $y,r,H$ and planes $z_i\in\R^2$.
+The entries of
+\[
+ p=(u,\theta,b,s,a,v,w),\qquad
+ u\in\R^I,\quad v\in(\R^2)^I,\quad \theta,b,s,a,w\in\R ,
+\]
+are states. Their derivatives will be prescribed in
+Section~\ref{sec:driver}. The sole input $U$ enters the
+height equation in
+\begin{equation}\label{eq:core}
+ \begin{aligned}
+  \dot x&=u,\quad \dot y=\theta,\quad \dot r=b-s^2,\\
+  \dot z_i&=-b z_i+u_iJ_i z_i+a^2 E_i+s v_i,\\
+  \dot H&=-bH+P+s^2x_1 U,\\
+  P&=-s^2(x_2+1+r^2)-(a-sR^2)^2-w^2\\
+   &\quad -a^2\Big(D+(W(x_0)-y^2)^2+\sum_j Q_j(x)^2\Big)
+            -s\ip{v}{E}-4\norm{x}^2\norm{v}^2 .
+ \end{aligned}
+\end{equation}
+In \eqref{eq:core} only $J_\diamond$ depends on the program.
+The trigonometric functions and $\tau$ enter only the
+analysis of the trajectories.
+
+Set $V=\ee^r(H+\ip{z}{\Theta(x)})$. Since
+$\dot\Theta_i=-u_i J_i^\top\Theta_i$, the rotation terms
+cancel. Using $\dot r-b=-s^2$, we obtain almost everywhere
+\begin{equation}\label{eq:identity}
+ \begin{aligned}
+ \dot V&=-s^2V+\ee^r F,\\
+ F&=s^2(x_1U-x_2-1-r^2)-(a-sR^2)^2-w^2-a^2\Delta+L_v,\\
+ \Delta&=(W(x_0)-y^2)^2+\sum_j Q_j(x)^2
+              +\sum_{i\in I}(1-\cos(\omega_i x_i)),\\
+ L_v&=s\ip{v}{\Theta(x)-E}-4\norm{x}^2\norm{v}^2
+                   \ \le\ \kappa^2 s^2/16 .
+ \end{aligned}
+\end{equation}
+Indeed $\norm{\partial_{x_i}\Theta_i}\le\omega_i$, so
+$\norm{\Theta(x)-E}\le\kappa\norm{x}$. With
+$t=\norm{x}\norm v$ we have
+$L_v\le\kappa|s|t-4t^2\le\kappa^2 s^2/16$.
+
+\subsection{Recovering the selected integer solutions}
+The term $-s^2 V$ in \eqref{eq:identity} limits the attainable
+height if the positive forcing is bounded by a constant times
+$s^2$. This bound must be uniform in the auxiliary witnesses,
+which can be much larger than the entries of \eqref{eq:triples}.
+
+\begin{lemma}\label{lem:barrier}
+If $B_e(C)<\infty$, there is a finite $K>0$ such that
+$\ee^r F\le K s^2$ at all states whenever $|U|\le C$.
+\end{lemma}
+\begin{proof}
+It suffices to consider $F>0$. At $s=0$ every
+term of $F$ is nonpositive. For $s\ne0$ and $F>0$,
+\eqref{eq:identity} gives
+\begin{equation}\label{eq:force}
+ r^2+(a/s-R^2)^2+(a/s)^2\Delta
+       < x_1 U-x_2+\kappa^2/16\le (C+1)R+\kappa^2/16 .
+\end{equation}
+For large $R$ this gives $a/s\ge R^2/2$ and
+$\sqrt\Delta=O(R^{-3/2})$, with constants allowed to depend
+on $e,C$. Round each $x_i$ to the nearest multiple
+$\widehat x_i$ of $\tau/\omega_i$. For
+$t_i=\omega_i|x_i-\widehat x_i|\le\pi$ we have
+\[
+  2t_i/\pi\le 2\sin(t_i/2)=\sqrt{2(1-\cos(\omega_i x_i))}.
+\]
+Thus $\norm{x-\widehat x}\le(\pi/\sqrt2)\sqrt\Delta
+=O(R^{-3/2})$.
+Since $|W(x_0)-y^2|\le\sqrt\Delta<1$ for large $R$, we
+have $W(x_0)>-1$, so $5<x_0<8$ and $\widehat x_0=\tau$.
+Write
+\[
+             \widehat x=\tau(1,k_1,\ldots,k_d,h/\kappa),
+                         \quad k_i,h\in\Z .
+\]
+Each $Q_j$ has gradient $O(R)$ on the rounding segment.
+Thus $Q_j(\widehat x)=O(R^{-1/2})$. The values are
+$\tau^2 P_j(k)$ for the ordinary tests and
+$\tau^2(k_3 h/\kappa-1)$ for \eqref{eq:select}.
+All belong to the fixed discrete group
+$(\tau^2/\kappa)\Z$, hence all vanish for sufficiently large
+$R$. By \eqref{eq:triples}, $k_3$ is a positive prime.
+The identity $k_3 h=\kappa$ gives $k_3=\kappa$ and $h=1$.
+
+Since $k_1>0$ and $|U|\le C$, on this region
+\[
+          x_1U-x_2\le \tau B_e(C)+O(R^{-3/2}).
+\]
+For bounded $R$ the same quantity is bounded above directly.
+By \eqref{eq:force} and \eqref{eq:identity}, both $|r|$ and
+$F/s^2$ are bounded on $F>0$, and so is $\ee^r F/s^2$.
+\end{proof}
+
+Integration of \eqref{eq:identity} now gives
+\[
+ V(t)-K\le (V(0)-K)\exp\!\left(-\int_0^t s(\sigma)^2\,\dd\sigma\right).
+\]
+Consequently $\{V\le K\}$ is invariant for all measurable
+inputs of the stated bound. It contains zero in its interior
+and excludes large positive values on the $H$-axis.
+
+\section{Prescribing velocities with one actuator}\label{sec:driver}
+To exploit \eqref{eq:budget} we need to set the state $p$
+in \eqref{eq:core} and keep it fixed. For now we allow
+$U\in[-C,C]$. We need continuous dependence on the desired
+increments for the final use of Brouwer's theorem.
+
+\subsection{A periodic linear equation}
+Choose $M$ even and large enough for the entries of $p$ and
+the additional coordinates specified in Section~\ref{sec:quadratic}.
+Put $N=M+2$ and define $c_j$ by
+\[
+ t^N+\sum_{j=0}^{N-1} c_j t^j=\prod_{j=1}^{N/2}(t^2+j^2).
+\]
+Write $D_c(q)=\sum_{j=0}^{N-1}c_j q_j$ and $q_*=q_{N-1}$.
+Use the first $\dim p$ entries of $\nu\in\R^M$ as a block
+$\nu_p$ in the order of $p$. Our equations for
+$q\in\R^N$, $\nu$ and $p$ are
+\begin{equation}\label{eq:driver}
+ \begin{aligned}
+ \dot q_j&=q_{j+1}\quad(0\le j<N-1),\qquad
+                         \dot q_*=U-D_c(q),\\
+ \dot\nu_i&= A_i q_{i+1}^2-B_i q_1^2\quad(1\le i\le M),
+                        \qquad \dot p=\nu_p .
+ \end{aligned}
+\end{equation}
+To choose the integer coefficients $A_i,B_i$, let
+$\phi(t)=t^N(1-t)^N$ on $[0,1]$ and put
+$I_j=\int_0^1(\phi^{(j)}(t))^2\,\dd t$ for $1\le j<N$.
+Since the $I_j$ are positive rationals, we may choose
+coprime positive integers $A_i,B_i$ satisfying
+\begin{equation}\label{eq:ratios}
+ \frac{B_i}{A_i}=\frac{I_{i+1}}{I_1}
+              \frac{\sum_{\ell=1}^{M+1} \ell^{2i}}{M+1}.
+\end{equation}
+
+For $|\mu|<C$ put $q^\mu=(\mu/c_0,0,\ldots,0)$.
+We call $q=q^\mu$, $\nu=p=0$ \emph{rest at $\mu$}.
+At $q=q^\mu$ with $U=\mu$ we have $\dot q=\dot\nu=0$.
+In what follows a continuous family of inputs on a compact
+parameter space has a common finite duration and depends
+continuously on the parameter in $L^1$. Until the final
+conversion to two values, these inputs are piecewise continuous
+on a common finite partition.
+
+\subsection{Two kinds of increments}
+We call an input that takes $q$ from $q^\mu$ back to
+$q^\mu$ a pulse. We want to prescribe $\int\dot\nu$ and then,
+with $\int\dot\nu=0$, to prescribe $\int\nu$ so as to change $p$.
+
+\begin{lemma}\label{lem:pulse}
+Starting with $\nu=0$, for every sufficiently small
+$\beta\in\R^M$ a pulse can give either
+\[
+ \text{\rm(i)}\quad \nu_{\rm end}=\beta,\qquad\text{or}\qquad
+ \text{\rm(ii)}\quad \nu_{\rm end}=0,\quad
+                         \int\nu(t)\,\dd t=\beta .
+\]
+Each choice has a fixed duration and is continuous in $\beta$.
+Throughout each pulse,
+\[
+ \norm{\nu}=O(\norm{\beta}),\qquad
+ \norm{q-q^\mu}+|U-\mu|=O(\sqrt{\norm{\beta}}).
+\]
+The bounds and the smallness condition are uniform on compact
+subintervals of $(-C,C)$.
+\end{lemma}
+\begin{proof}
+\textbf{(i)} On $[0,1/\ell]$ prescribe
+$q_0=\mu/c_0+\delta\phi(\ell t)$ and its successive derivatives
+$q_j=q_0^{(j)}$. Since $\phi$ and its first $N-1$ derivatives
+vanish at both ends, $U=q_0^{(N)}+D_c(q)$ is a pulse. For
+$1\le j<N$ we have
+$\int_0^{1/\ell}q_j^2\,\dd t=\delta^2\ell^{2j-1} I_j$.
+Thus the increment of $\nu$ is $\delta^2\ell V_\ell$, where
+\[
+ (V_\ell)_i=A_i I_{i+1}\ell^{2i}-B_i I_1,\qquad 1\le\ell\le M+1 .
+\]
+By \eqref{eq:ratios}, $\sum_\ell V_\ell=0$. If we adjoin a
+row of ones, elementary row operations yield a Vandermonde
+matrix at the distinct nodes $\ell^2$. Thus the original
+matrix has rank $M$. A fixed linear right inverse gives
+coefficients $a_\ell$ for $\beta$. Setting
+$t_\ell=a_\ell-\min_j a_j$ gives continuous nonnegative
+coefficients with $\sum_\ell t_\ell V_\ell=\beta$ and
+$t_\ell=O(\norm{\beta})$.
+We concatenate the pulses with $\delta=\sqrt{t_\ell/\ell}$,
+retaining the intervals with $\delta=0$. The derivatives of
+each fixed $\phi(\ell t)$ are bounded, so the stated estimates
+follow from \eqref{eq:driver}. In particular $|U|\le C$
+for sufficiently small $\beta$.
+
+\noindent\textbf{(ii)} We apply (i) for the successive increments
+$\beta,-\beta$. We follow this path of duration $T$ by its
+reflection $q_j(T+t)=(-1)^j q_j(T-t)$ for $0\le t\le T$.
+The operator $q_0\mapsto U$ has only even derivatives, so
+$U(T+t)=U(T-t)$ almost everywhere. The squares in
+\eqref{eq:driver} are symmetric and $\int_0^T\dot\nu=0$.
+Thus $\nu(T+t)=-\nu(T-t)$, with $\nu(2T)=0$ and
+$\int_0^{2T}\nu=0$. We now insert one unit of time with
+$U=\mu$ just after the first increment, when $q=q^\mu$
+and $\nu=\beta$. This adds exactly $\beta$ to the integral
+and leaves all later values of $q,\nu$ unchanged apart
+from the time shift.
+\end{proof}
+
+\subsection{Endpoints and changes of equilibrium}
+We will need arbitrary endpoints in \eqref{eq:driver} as well as
+small moves along the line of equilibria.
+
+\begin{lemma}\label{lem:front}
+Any continuous family of pairs of triples $(q,\nu,p)$ on
+a compact parameter space can be joined by a continuous
+family of inputs in $[-C,C]$. From rest at $\mu$ to rest at
+$\mu+\delta$ in a compact subinterval of $(-C,C)$ the time
+can be bounded independently of small $\delta$, with
+\begin{equation}\label{eq:shift}
+ \norm{q-q^\mu}+|U-\mu|=O(|\delta|),\qquad
+                 \norm{\nu}+\norm p=O(\delta^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write the chain as $\dot q=Lq+e_N U$. Its eigenvalues
+$\pm\mathrm i j$, $1\le j\le N/2$, are distinct,
+so $\ee^{\tau L}=\mathrm{Id}$. For $U=\mu+\xi$ we have
+\[
+ q(\tau)-q(0)=\int_0^\tau \ee^{(\tau-t)L}e_N\xi(t)\,\dd t
+\]
+by subtracting the equilibrium $q^\mu$.
+On step functions this map is onto. An annihilating covector
+would vanish on the continuous kernel at every time, hence on
+$L^j e_N$ for $0\le j<N$ by differentiation at $\tau$.
+These vectors span since the first nonzero entry of $L^j e_N$
+is a one in position $N-j$, counting from one.
+Fixed step functions with basis images now give a linear
+choice of $\xi$ with $\norm{\xi}_\infty$ bounded by a
+constant times the requested increment. For a bounded set
+of increments we can subdivide each into the same number
+of equal parts, one period per part, to keep $|U|\le C$.
+
+For general endpoints take $\mu=0$. Choose a first chain
+path from the given $q$ to $q^0$ and a last one from $q^0$
+to the desired $q$. Integrating $\nu,p$ forwards on the
+first and backwards on the last leaves two specified pairs
+at $q^0$. By Lemma~\ref{lem:pulse}(i) we can bring the
+first $\nu$ to zero and later take zero to the second $\nu$.
+Indeed, increments of $\nu$ are independent of its initial
+value. After computing the changes of $p$ along these two
+paths, we use Lemma~\ref{lem:pulse}(ii) between them to
+supply the remaining change of $p$. We set the unused
+components of the prescribed integral to zero. At each stage compactness
+allows a fixed subdivision into small increments. All
+choices therefore depend continuously on the parameters.
+
+For \eqref{eq:shift} first change the chain by
+$q^{\mu+\delta}-q^\mu$ in one period. The components $q_j$,
+$j\ge1$, are $O(|\delta|)$ throughout, giving
+$\nu,p=O(\delta^2)$. At the new equilibrium correct $\nu$ by
+Lemma~\ref{lem:pulse}(i) and then $p$ by (ii). Both corrections
+require increments of order $\delta^2$, giving \eqref{eq:shift}.
+\end{proof}
+
+\section{Realization by an integer quadratic drift}\label{sec:quadratic}
+We translate $H$ twice. The first translation leaves $U$
+only in $\dot q_*$. The second reduces the degree while
+allowing arbitrary endpoint values for the new states.
+
+Put $S=s^2 x_1$ and $H=H_0+q_* S$. By \eqref{eq:driver} the
+height equation becomes
+\begin{equation}\label{eq:translated}
+ \dot H_0=-bH_0+P_0,\qquad
+ P_0=P+D_c(q)S-q_*(bS+2s\nu_s x_1+s^2u_1),
+\end{equation}
+where $\nu_s=\dot s$. Let $\lambda=(x,y,s,r)$, with weight two
+on $r$ and one on all other entries. Let $\cL$ consist of all
+nonconstant monomials in $\lambda$ of weight at most four.
+Take $M$ to be the smallest even integer at least
+$3D+5+|\cL|$. The list $p$ has $3D+5$ entries.
+If necessary append one more, with its own component of
+$\nu_p$ and no other effect. Thus
+$\nu=(\nu_p,(\eta_A)_{A\in\cL})$ has dimension $M$.
+Fix the order displayed for $\lambda$ and order the
+monomials by decreasing weight, breaking ties lexicographically.
+
+\begin{construction}\label{con:lift}
+Introduce a scalar $h$ and states $\rho_A$ for $A\in\cL$, with
+\begin{equation}\label{eq:shear}
+                   H_0=h+\sum_{A\in\cL}\rho_A A .
+\end{equation}
+Initially write $P_0=\sum_{A\in\cL\cup\{1\}} T_A A$.
+In each expanded term of $P$ put all factors from $p$
+in the coefficient, including any $s$. The remaining monomial
+in $x,y,r$ has weight at most four.
+For the four other terms in \eqref{eq:translated} use
+\[
+ \begin{array}{c|rrrr}
+ T_A&D_c(q)s&-q_*b&-2q_*\nu_s&-q_*u_1\\
+ A&s x_1&s^2 x_1&s x_1&s^2
+ \end{array}
+\]
+with like contributions added. For each $A\in\cL$ in the
+chosen order, use the current coefficient $T_A$ to set
+\begin{equation}\label{eq:lift}
+             \dot\rho_A=-b\rho_A+T_A+\eta_A .
+\end{equation}
+Distribute $-\eta_A A-\rho_A\dot A$ among lower weights by
+the following updates.
+\begin{itemize}
+\item For the first factor $\lambda_i$ of $A$ in the fixed
+order, add $-\eta_A\lambda_i$ to $T_{A/\lambda_i}$.
+\item For every occurrence of $\lambda_i$ in $A$, add
+$-\rho_A\zeta_i$ to $T_{A/\lambda_i}$, where
+$\zeta=(u,\theta,\nu_s,b)$ is the linear part of $\dot\lambda$.
+For every occurrence of $r$ add also $\rho_A s$ to
+$T_{sA/r}$, since $\dot r=b-s^2$.
+\end{itemize}
+Finish with $\dot h=-bh+T_1$. Keep \eqref{eq:driver} and
+the equations for $x,y,r,z$ in \eqref{eq:core}. Place $q_*$
+last in the state.
+\end{construction}
+
+Each initial coefficient has degree at most two and vanishes
+at zero. The updates preserve these properties and go to
+lower weights, since replacing $r$ by $s$ lowers weight by one.
+By \eqref{eq:lift},
+\[
+ (\dd/\dd t+b)(\rho_A A)=T_A A+\eta_A A+\rho_A\dot A .
+\]
+The updates contribute exactly $-\eta_A A-\rho_A\dot A$
+at the lower weights, with multiplicity for repeated factors.
+Summing gives \eqref{eq:translated}. The map
+$h\mapsto H=h+\sum_A\rho_A A+q_*S$ is a polynomial
+translation for each choice of the other coordinates.
+Hence \eqref{eq:core} holds on the entire state space.
+
+The blocks $(x,y,r,z,h)$, $(p,\rho)$, $\nu$ and $q$ have
+dimensions $3D+3,M,M,M+2$. Thus $n=3D+3M+5$.
+The drift has integer coefficients and vanishes at zero.
+The only term depending on $e$ is
+$\kappa_e^2 u_\diamond z_{\diamond,1}$ in the equation for
+$z_{\diamond,2}$. Neither the coefficient updates nor
+\eqref{eq:driver} use the plane equations.
+This gives \eqref{eq:family}. The family of tables is decidable
+by checking the fixed entries and testing for a prime square
+at the distinguished entry.
+
+For any locally essentially bounded measurable input solve
+first the linear chain, then integrate for $\nu,p,x,y,r$.
+The equations for $z,H$ are linear inhomogeneous, and the
+equations \eqref{eq:lift} are triangular in decreasing weight.
+Each stage has bounded coefficients and forcing on any finite
+interval once its predecessors are known. This proves existence
+and uniqueness on that interval from either endpoint.
+
+Write $Z=(x,y,r,z,H)$. The equations for $Z,q,\nu,p$ are
+independent of $\rho$. At $p=\nu_p=0$ all initial coefficients
+$T_A$ and all updates involving $\rho_A$ vanish. Thus
+\begin{equation}\label{eq:rest}
+ p=\nu_p=0\quad\Longrightarrow\quad
+       \dot Z=0,\qquad \dot\rho=T(\lambda)\eta
+\end{equation}
+for a unit triangular matrix $T(\lambda)$, since each
+$\eta_A$ occurs with coefficient one in \eqref{eq:lift} and
+otherwise only at lower weights.
+
+\section{Exact transfers using the two values}\label{sec:steer}
+Assume $B_e(C)=+\infty$ for the system \eqref{eq:family}
+just constructed. We first steer with $|U|\le C$, allowing
+small errors. Uniform approximation over a box of targets
+will give exact arrival after switching to $-C,C$.
+
+\subsection{Uniform limits at rest}
+We use coordinates $(Z,\rho,q,\nu,p)$. Take continuous
+families of initial and terminal states on a common compact
+parameter space. A \emph{limiting transfer} means uniform
+approximation of the targets from the given initial states
+by continuous input families as in Section~\ref{sec:driver}.
+The common duration may depend on the tolerance. Between
+states at rest our approximations will achieve the terminal
+$(q,\nu,p)$ exactly.
+
+Limiting transfers compose. First fix an approximation for
+the second transfer with error below half the tolerance.
+On bounded neighborhoods of its trajectories the vector
+field is uniformly Lipschitz in state and input for $|U|\le C$.
+Thus Gronwall's inequality gives continuous dependence on
+the initial state and the input in $L^1$ over the fixed
+duration. By compactness we can choose one tolerance for
+the intermediate states and approximate the first transfer
+to that accuracy. This also works with $\rho$ omitted, by
+\eqref{eq:core} and \eqref{eq:driver}.
+
+\begin{lemma}\label{lem:free}
+At rest at $\mu$, $|\mu|<C$, arbitrary changes of $\rho$
+with $Z$ fixed are limiting transfers from rest to rest.
+We can also change from rest at $\mu$ to rest at $\mu'$ for
+any $|\mu'|<C$ with $Z,\rho$ fixed.
+\end{lemma}
+\begin{proof}
+For a bounded continuous vector $d_\rho$ and small $\epsilon>0$,
+prepare $\nu_p=0$, $\eta=\epsilon d_\rho$ by
+Lemma~\ref{lem:pulse}(i), then correct $p$ to zero by (ii).
+The constant offset in $\eta$ has no effect on $\nu_p$ or
+its integral. During preparation $\nu,p=O(\epsilon)$ for
+bounded time. On compact neighborhoods, uniformly for
+$|U|\le C$, \eqref{eq:rest} and polynomial dependence give
+\[
+              \norm{\dot Z}+\norm{\dot\rho}
+              \le K'(\norm p+\norm\nu).
+\]
+The chain $q$ stays bounded by Lemma~\ref{lem:pulse}. Thus
+$Z,\rho$ change by $O(\epsilon)$ up to first exit, excluding
+exit for small $\epsilon$.
+Now hold $U=\mu$ for $1/\epsilon$. The triple $q,\nu,p$
+stays constant. By \eqref{eq:rest}, $Z$ stays fixed and
+$\rho$ gains $T(\lambda)d_\rho$ at the prepared point.
+We restore $\nu$ and then $p$ to zero with the same pulse
+estimates. For any prescribed change $\Delta\rho$, take
+$d_\rho=T(\lambda_{\rm in})^{-1}\Delta\rho$. This is
+continuous in the data, and the prepared $\lambda$ tends
+uniformly to $\lambda_{\rm in}$.
+
+For the second assertion divide the segment of means into
+$J$ equal steps of size $\delta=(\mu'-\mu)/J$.
+By \eqref{eq:shift} and \eqref{eq:rest} the change of
+$Z,\rho$ on each step is $O(\delta^2)$, uniformly up to
+first exit from a compact neighborhood. The sum tends to
+zero and excludes exit for large $J$.
+\end{proof}
+
+Consequently we can first construct transfers from rest to
+rest in $Z$ alone. At each fixed accuracy, the actual terminal
+values of $\rho$ form a continuous family on the compact
+parameter space. We then apply Lemma~\ref{lem:free} at rest,
+to set $\rho$ within the requested tolerance while changing
+$Z$ by arbitrarily little. This order of choices requires no
+uniform bound on $\rho$ as the accuracy increases.
+
+\subsection{Moving the base and adjusting the height}
+To steer $Z$ we may use $V$ in place of $H$, since
+$H=\ee^{-r}V-\ip{z}{\Theta(x)}$. At rest at $\mu$ we apply
+Lemma~\ref{lem:pulse}(ii) with integral $(p_\epsilon,0)$ to
+set $p=p_\epsilon=O(\epsilon)$, ending at $q=q^\mu$, $\nu=0$.
+Then $p$ stays constant as long as $U=\mu$. After this hold
+the opposite increment returns us to rest. During each pulse
+the length is fixed and $p=O(\epsilon)$, so \eqref{eq:core}
+gives an $O(\epsilon)$ change of $Z$ on compact data.
+
+For transport, set $(u,\theta,b)=\epsilon(d_x,d_y,d_r)$
+and all other entries of $p$ to zero. The hold of length
+$1/\epsilon$ gives the limiting operation
+\begin{equation}\label{eq:transport}
+ \begin{aligned}
+ (x,y,r)&\longmapsto(x+d_x,y+d_y,r+d_r),\\
+ z_i&\longmapsto \ee^{-d_r}\exp((d_x)_i J_i)z_i,\qquad
+ V\longmapsto V .
+ \end{aligned}
+\end{equation}
+Indeed $s=F=0$ during this hold, and the matrices in the
+plane equations are constant. Opposite increments give the
+inverse of \eqref{eq:transport}.
+
+For a change of height set $u=\theta=0$, leave the
+possible unused entry at zero and take
+\[
+        s=\epsilon,\qquad b=\epsilon^2,\qquad
+            (a,v,w)=\epsilon(\alpha,\beta,\delta).
+\]
+During a hold of length $1/\epsilon^2$ the variables $x,y,r$
+are constant. In time scaled by $\epsilon^2$ the equations
+on $[0,1]$ are
+\begin{equation}\label{eq:hold}
+ z'=-z+\alpha^2 E+\beta,\qquad V'=-V+\ee^r F_\mu ,
+\end{equation}
+where $F_\mu$ is $F$ from \eqref{eq:identity} at
+$(U,s,a,v,w)=(\mu,1,\alpha,\beta,\delta)$.
+Indeed $b-s^2=0$ and $F=\epsilon^2 F_\mu$ during this hold.
+The maps of \eqref{eq:transport} and \eqref{eq:hold} at
+rescaled time one are continuous in the initial state and
+parameters and independent of $\epsilon$. Consequently the
+preparation errors vanish uniformly on compact data, even
+for these long holds.
+
+At $r=0$ use two cases of \eqref{eq:hold}.
+\begin{itemize}
+\item For $k\in\mathcal S$ with $k_3=\kappa$, take
+$x=\tau(1,k,1/\kappa)$ and $y=\sqrt{W(\tau)}$,
+which is real since $6<\tau<7$. We have $Q_\diamond=0$,
+$\omega_i x_i\in\tau\Z$ for every $i$, and $\Delta=0$.
+With $\alpha=R^2$, $\beta=0$, $\delta=0$ the forcing is
+\begin{equation}\label{eq:gain}
+                  G=\tau(k_1\mu-k_2)-1 .
+\end{equation}
+\item At $x=0$, $y=0$, take $\alpha=0$. Since $\Theta=E$
+and $R=1$, the equations become
+\begin{equation}\label{eq:reset}
+                   z'=-z+\beta,\qquad V'=-V-2-\delta^2 .
+\end{equation}
+\end{itemize}
+
+We now construct a limiting transfer between arbitrary
+continuous families at rest at $\mu=0$ on a common compact
+parameter space. Inverting
+\eqref{eq:transport} on the terminal data gives the required
+$(z_*,V_*)$ at $x=y=r=0$ just before the last transport.
+Starting at the initial data, we change the mean to $\mu$
+by Lemma~\ref{lem:free}. We then transport to the point of
+\eqref{eq:gain} with $r=0$, hold there for one rescaled
+time unit and transport back to $x=y=r=0$.
+With $\sigma=\exp(-1)$ this gives
+\[
+       V_{\rm mid}=\sigma V_{\rm in}+(1-\sigma)G
+\]
+and a continuous family $z_{\rm mid}$.
+We can choose a single solution and a single $|\mu|<C$ so
+that $\sigma V_{\rm mid}-2(1-\sigma)>V_*$ throughout the
+family. Indeed $V_{\rm in}$ and $V_*$ are bounded, whereas
+\eqref{eq:budget} allows arbitrarily large $k_1C-k_2$.
+After choosing $k$, take $0<C-\mu<\min(C,1/k_1)$.
+Then $G>\tau(k_1 C-k_2-1)-1$. Both choices precede the
+pulse limits. In particular we need no uniform pulse
+radius as $\mu$ approaches $C$.
+
+At rescaled time one in \eqref{eq:reset}, we obtain
+$\sigma z_{\rm mid}+(1-\sigma)\beta$ and
+$\sigma V_{\rm mid}-(1-\sigma)(2+\delta^2)$.
+We therefore choose
+\[
+ \beta=\frac{z_*-\sigma z_{\rm mid}}{1-\sigma},\qquad
+ \delta=\sqrt{\frac{\sigma V_{\rm mid}-V_*}{1-\sigma}-2}.
+\]
+This gives $z_*,V_*$ in the limit, continuously in the data.
+The last transport, the return to mean zero and the correction
+of $\rho$ give the desired limiting transfer.
+
+\subsection{From uniform approximation to a finite word}
+Fix any initial state and target $Q$ in the original
+coordinates \eqref{eq:family}. For $Y\in Q+[-1,1]^n$,
+Lemma~\ref{lem:front} provides paths for $(q,\nu,p)$ from
+the initial triple to rest at $\mu=0$ and from rest at
+$\mu=0$ to the triple at $Y$. Integrating
+the full system forward on the first path and backwards
+from $Y$ on the last gives two continuous families at rest
+by completeness in both directions. Composing with the
+limiting transfer between them and undoing the coordinate
+changes gives a continuous input family $U_Y$ of common
+duration $T$. Its trajectories $X_Y$ from the given initial
+state satisfy $\norm{X_Y(T)-Y}_\infty<1/3$.
+
+Divide $[0,T]$ into equal intervals of length $h=T/N'$.
+On each interval with average $\bar U_Y$ use $C$ for the
+fraction $(1+\bar U_Y/C)/2$ and $-C$ for the rest.
+Write $\widetilde U_Y,\widetilde X_Y$ for the resulting input
+and solution. The integral of $\widetilde U_Y-U_Y$
+from $0$ to $t$ vanishes at each subdivision point and
+has absolute value at most $2Ch$ elsewhere.
+All the $X_Y$ lie in a compact cube for this fixed
+approximation. Enlarge the cube by one and let $L$ be a
+Lipschitz constant there for the drift in maximum norm.
+By the additive form \eqref{eq:family},
+$d(t)=\norm{\widetilde X_Y(t)-X_Y(t)}_\infty$ satisfies
+\[
+ d(t)\le 2Ch+L\int_0^t d(s)\,\dd s,\qquad
+ d(t)\le 2Ch\ee^{LT}
+\]
+up to first exit. For large $N'$ the last bound is below
+$1/3$ uniformly and excludes exit.
+
+Each interval average depends continuously on $Y$ by
+$L^1$ continuity. Hence the durations and the terminal
+map $A(Y)=\widetilde X_Y(T)$ are continuous even at zero
+durations, which can be omitted. Since
+$\norm{A(Y)-Y}_\infty<2/3$,
+the map $Y\mapsto Q+Y-A(Y)$ takes the cube into itself.
+A Brouwer fixed point gives $A(Y)=Q$ with a finite word.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+We have proved $\GC_C(f_e)$ whenever $B_e(C)=+\infty$.
+For finite $B_e(C)$ the invariant set from Lemma~\ref{lem:barrier}
+pulls back under the change of height and prevents global
+controllability. Thus \eqref{eq:answer} follows from
+\eqref{eq:budget}. The integer list representing
+\eqref{eq:triples} is finite. With its coefficients built in,
+$e\mapsto f_e$ is computable by \eqref{eq:family}. Thus
+$\Tot$ reduces to $\GC_1$ on this decidable family.
+Section~\ref{sec:upper} proves membership for
+\eqref{eq:system}. Taking complements gives the other
+classification.
+\end{proof}
+
+\section*{Use of artificial intelligence}
+OpenAI GPT-6.3 Astra was used to develop the mathematical arguments
+and to draft and edit the manuscript. OpenAI Codex assisted with
+literature checks, manuscript revision, and the preparation and
+verification of the Lean formalization. The author takes
+responsibility for the mathematical claims and the final content.
+
+\begin{thebibliography}{99}
+\bibitem{AS}
+A. A. Agrachev and A. V. Sarychev,
+\href{https://doi.org/10.1007/s00220-006-0002-8}{\emph{Controllability
+of 2D Euler and Navier--Stokes equations by degenerate forcing}},
+Comm. Math. Phys. \textbf{265} (2006), 673--697.
+\href{https://people.sissa.it/~agrachev/agrachev_files/euler.pdf\#page=17}{Authors'
+version}, \S6.3, pp.~16--17.
+
+\bibitem{BT}
+V. D. Blondel and J. N. Tsitsiklis,
+\href{https://doi.org/10.1016/S0005-1098(98)00175-7}{\emph{Complexity of
+stability and controllability of elementary hybrid systems}},
+Automatica \textbf{35} (1999), 479--489.
+
+\bibitem{BL}
+P. Brunovsk\'y and C. Lobry,
+\href{https://doi.org/10.1007/BF02414925}{\emph{Controlabilit\'e
+Bang Bang, controlabilit\'e diff\'erentiable, et perturbation des
+syst\`emes non lin\'eaires}},
+Ann. Mat. Pura Appl. \textbf{105} (1975), 93--119.
+
+\bibitem{CS}
+D. Cannarsa and M. Sigalotti,
+\href{https://doi.org/10.1016/j.sysconle.2021.105028}{\emph{Approximately
+controllable finite-dimensional bilinear systems are controllable}},
+Systems Control Lett. \textbf{157} (2021), 105028.
+
+\bibitem{DA}
+D. D'Alessandro,
+\href{https://doi.org/10.1016/j.automatica.2004.06.006}{\emph{Optimal
+evaluation of generalized Euler angles with applications to control}},
+Automatica \textbf{40} (2004), 1997--2002.
+Preprint \href{https://arxiv.org/pdf/quant-ph/0110120\#page=2}{arXiv:quant-ph/0110120v1}
+(2001), under the title \emph{Optimal evaluation of generalized Euler
+angles with applications to classical and quantum control}.
+
+\bibitem{Kr}
+A. J. Krener,
+\href{https://doi.org/10.1137/0312005}{\emph{A generalization of
+Chow's theorem and the bang-bang theorem to nonlinear control problems}},
+SIAM J. Control \textbf{12} (1974), 43--52.
+
+\bibitem{LS}
+J. Liu and I. O. Shevchenko,
+\emph{Controllability of polynomial systems is undecidable
+and not recursively enumerable},
+\href{https://arxiv.org/html/2610.26832v1}{arXiv:2610.26832v1},
+19 October 2026.
+
+\bibitem{Lu}
+H. Lu, \emph{The Exact Complexity of Global Controllability
+for Polynomial Systems}, v1.1.2 (2026), Zenodo,
+\href{https://doi.org/10.5281/zenodo.25468168}{doi:10.5281/zenodo.25468168}.
+\href{https://github.com/h-lu/polynomial-global-controllability/releases/tag/v1.1.2}{GitHub
+release v1.1.2}.
+
+\bibitem{Mat}
+Yu. V. Matiyasevich,
+\href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{\emph{Diophantine
+representation of enumerable predicates}},
+Math. USSR-Izv. \textbf{5} (1971), 1--28.
+
+\bibitem{OPSW}
+J. Ouaknine, A. Pouly, J. Sousa-Pinto and J. Worrell,
+\href{https://doi.org/10.1145/3286487}{\emph{On the decidability of
+membership in matrix-exponential semigroups}},
+J. ACM \textbf{66} (2019), no.~3, Article~15, 24~pp.
+
+\bibitem{DPRM}
+B. Poonen,
+\href{https://math.mit.edu/~poonen/papers/aws2003.pdf\#page=5}{\emph{Hilbert's
+tenth problem over rings of number-theoretic interest}},
+Arizona Winter School lecture notes, 2003.
+
+\bibitem{So}
+E. D. Sontag,
+\href{https://www.sontaglab.org/FTPDIR/88cdcdec.pdf}{\emph{Some
+complexity questions regarding controllability}},
+Proc. 27th IEEE Conf. Decision and Control (1988), 1326--1329.
+
+\bibitem{SQ}
+E. D. Sontag and Y. Qiao,
+\href{https://doi.org/10.1016/S0167-6911(98)00068-1}{\emph{Further
+results on controllability of recurrent neural networks}},
+Systems Control Lett. \textbf{36} (1999), 121--129.
+\end{thebibliography}
+\end{document}
