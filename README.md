@@ -4,6 +4,8 @@
 
 [Read the current paper (PDF)](paper/current/fixed-input-controllability.pdf) · [LaTeX source](paper/current/fixed-input-controllability.tex) · [First public version, v1.0.0](../../tree/v1.0.0)
 
+**Palomar:** [PALOMAR-2026-12-23-000042 (v1) — Lean-verified registration of Theorem 1.1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000042&version=1).
+
 ## The question
 
 Given a polynomial control system with rational coefficients and a scalar input that can take only the values `−1` and `+1`, can we decide whether every initial state can be steered exactly to every target? For each ordered pair of states, the controller may choose a finite sequence of input values, positive real durations, and an arrival time. The two input values are fixed before the system is given.
